@@ -1,0 +1,1836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Webbvyn Developer — Engineering Digital Experiences. Building What's Next.</title>
+<meta name="description" content="Webbvyn Developer is an international digital studio building websites, e-commerce, mobile apps and games. Fixed written scope, USD pricing from $149, invoice by email.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --paper:#FFFFFF; --alabaster:#F6F4EF; --ink:#181615; --muted:#6E6A64;
+  --line:#E4E0D8; --dark:#141210; --accent:#A4522B; --accent-soft:#F0E7DF;
+  --indigo:#2B4C7E; --indigo-soft:#EDF1F8;
+  --emerald:#1F6E5C; --emerald-soft:#E8F2EF;
+  --serif:'Playfair Display',Georgia,'Times New Roman',serif;
+  --sans:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --wrap:1300px; --gut:clamp(18px,5vw,64px);
+  --d1:clamp(2.5rem,7.4vw,5.4rem);
+  --d2:clamp(1.9rem,4.4vw,3.3rem);
+  --d3:clamp(1.3rem,2.4vw,1.9rem);
+  --eb:.66rem;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--alabaster);color:var(--ink);font-family:var(--sans);font-weight:400;font-size:16px;line-height:1.62;-webkit-font-smoothing:antialiased}
+img,video{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3,h4{margin:0;font-family:var(--serif);font-weight:400;letter-spacing:-.015em;line-height:1.06}
+p{margin:0 0 1em}
+section{scroll-margin-top:84px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-inline:var(--gut)}
+.eyebrow{font-size:var(--eb);letter-spacing:.26em;text-transform:uppercase;font-weight:600;color:var(--muted);margin:0 0 18px}
+.eyebrow.on-dark{color:rgba(255,255,255,.58)}
+.lede{font-size:clamp(1rem,1.5vw,1.14rem);color:var(--muted);max-width:60ch}
+.rule{height:1px;background:var(--line);border:0;margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:#fff;padding:10px 16px;z-index:999}
+.skip:focus{left:8px;top:8px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+/* ============ BUTTONS ============ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;padding:16px 30px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;transition:background .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease)}
+.btn:hover{background:var(--ink);color:#fff}
+.btn.solid{background:var(--ink);color:#fff}
+.btn.solid:hover{background:var(--accent);border-color:var(--accent)}
+.btn.ghost-light{border-color:rgba(255,255,255,.55);color:#fff}
+.btn.ghost-light:hover{background:#fff;color:var(--ink);border-color:#fff}
+.btn.sm{padding:12px 22px;font-size:.66rem}
+.link-u{display:inline-flex;align-items:center;gap:8px;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;border-bottom:1px solid var(--ink);padding-bottom:4px}
+.link-u:hover{color:var(--accent);border-color:var(--accent)}
+/* ============ ANNOUNCE + NAV ============ */
+.announce{background:var(--dark);color:rgba(255,255,255,.72);font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;text-align:center;padding:9px 16px}
+.nav{position:sticky;top:0;z-index:90;background:rgba(246,244,239,.92);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s,padding .3s}
+.nav.stuck{border-color:var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 0;transition:padding .3s}
+.nav.stuck .nav-in{padding:12px 0}
+.brand{display:flex;align-items:baseline;gap:9px}
+.brand b{font-family:var(--serif);font-size:1.32rem;font-weight:500;letter-spacing:-.01em}
+.brand span{font-size:.56rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+.nav-links{display:none;gap:30px;align-items:center}
+.nav-links a{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500;color:var(--muted);position:relative;padding:4px 0}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--ink);transition:width .35s var(--ease)}
+.nav-links a:hover{color:var(--ink)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{display:none}
+.burger{width:44px;height:44px;border:1px solid var(--line);background:transparent;display:grid;place-items:center;cursor:pointer}
+.burger span{display:block;width:18px;height:1px;background:var(--ink);position:relative;transition:.3s}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0;width:18px;height:1px;background:var(--ink);transition:.3s}
+.burger span::before{top:-5px}.burger span::after{top:5px}
+.burger[aria-expanded="true"] span{background:transparent}
+.burger[aria-expanded="true"] span::before{top:0;transform:rotate(45deg)}
+.burger[aria-expanded="true"] span::after{top:0;transform:rotate(-45deg)}
+.drawer{display:none;border-top:1px solid var(--line);background:var(--alabaster)}
+.drawer.open{display:block}
+.drawer a{display:block;padding:15px var(--gut);border-bottom:1px solid var(--line);font-size:.74rem;letter-spacing:.2em;text-transform:uppercase}
+@media(min-width:960px){.nav-links,.nav-cta{display:flex}.burger{display:none}}
+/* ============ HERO ============ */
+.hero{background:var(--dark);color:#fff;position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-rows:auto auto;min-height:calc(100svh - 112px)}
+.hero-media{position:relative;height:36svh;min-height:200px;background:#120F0D;overflow:hidden}
+.hero-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s var(--ease);z-index:3}
+.hero-media video.live{opacity:1}
+.hero-media::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;background:linear-gradient(180deg,rgba(20,18,16,.3),rgba(20,18,16,.04) 45%,rgba(20,18,16,.8))}
+.hero-media .cap{position:absolute;left:16px;bottom:14px;z-index:5;font-size:.56rem;letter-spacing:.26em;text-transform:uppercase;color:rgba(255,255,255,.66)}
+.hero-copy{padding:clamp(26px,5vw,70px) var(--gut) clamp(34px,5vw,70px);display:flex;flex-direction:column;justify-content:center}
+.hero h1{font-size:var(--d1);line-height:1.02;max-width:14ch}
+.hero h1 em{font-style:italic;color:#fff}
+.hero p.sub{color:rgba(255,255,255,.66);margin:20px 0 28px;max-width:46ch;font-size:clamp(.92rem,1.4vw,1.05rem)}
+.hero-proof{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px 26px;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+.hero-proof span{display:flex;align-items:center;gap:8px}
+.hero-proof span::before{content:"";width:5px;height:5px;background:var(--accent);border-radius:50%}
+@media(min-width:900px){
+  .hero-grid{grid-template-columns:1.02fr .98fr;grid-template-rows:1fr;min-height:calc(100svh - 108px)}
+  .hero-media{height:auto;order:2}
+  .hero-copy{order:1;padding-block:clamp(50px,7vw,96px)}
+}
+/* ---- ANIMATED DEVELOPER SCENE ---- */
+.dev-scene{position:absolute;inset:0;width:100%;height:100%;z-index:1;display:block}
+.ds-lamp{animation:dsLamp 7s ease-in-out infinite}
+@keyframes dsLamp{0%,100%{opacity:.85}45%{opacity:1}}
+.ds-screenglow{animation:dsGlow 4.5s ease-in-out infinite}
+@keyframes dsGlow{0%,100%{opacity:.55}50%{opacity:.9}}
+.ds-line{transform-box:fill-box;transform-origin:left center;animation:dsDraw 7s var(--ease) infinite}
+@keyframes dsDraw{0%{transform:scaleX(0);opacity:.1}10%{opacity:1}40%,78%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:.2}}
+.ds-caret{animation:dsCaret 1.05s steps(1,end) infinite}
+@keyframes dsCaret{0%,50%{opacity:1}51%,100%{opacity:0}}
+.ds-scan{transform-box:fill-box;animation:dsScan 5.5s linear infinite}
+@keyframes dsScan{0%{transform:translateY(-10px);opacity:0}10%{opacity:.5}100%{transform:translateY(190px);opacity:0}}
+.ds-fore{transform-box:fill-box;transform-origin:center;animation:dsType .72s ease-in-out infinite alternate}
+@keyframes dsType{0%{transform:rotate(-2.4deg)}100%{transform:rotate(1.8deg)}}
+.ds-hand{transform-box:fill-box;animation:dsTap .36s ease-in-out infinite alternate}
+@keyframes dsTap{0%{transform:translateY(0)}100%{transform:translateY(2.4px)}}
+.ds-head{transform-box:fill-box;transform-origin:center bottom;animation:dsThink 9s ease-in-out infinite}
+@keyframes dsThink{0%,62%,100%{transform:rotate(0) translateY(0)}72%{transform:rotate(-2.2deg) translateY(-3px)}86%{transform:rotate(.8deg) translateY(1px)}}
+.ds-dust{animation:dsFloat 11s ease-in-out infinite}
+@keyframes dsFloat{0%,100%{transform:translate(0,0);opacity:.18}50%{transform:translate(-14px,-22px);opacity:.55}}
+.ds-key{animation:dsKey 2.2s steps(1,end) infinite}
+@keyframes dsKey{0%,88%{opacity:.2}90%,96%{opacity:.9}}
+/* ============ MARQUEE STRIP ============ */
+.strip{background:var(--paper);border-block:1px solid var(--line);overflow:hidden}
+.strip-track{display:flex;gap:56px;padding:16px 0;white-space:nowrap;animation:slide 34s linear infinite;width:max-content}
+.strip-track span{font-size:.64rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:56px}
+.strip-track span::after{content:"✦";color:var(--accent);font-size:.6rem}
+@keyframes slide{to{transform:translateX(-50%)}}
+/* ============ SECTION HEADS ============ */
+.shead{display:grid;gap:18px;padding-block:clamp(56px,8vw,104px) clamp(28px,4vw,46px)}
+.shead h2{font-size:var(--d2)}
+.shead .num{font-size:.62rem;letter-spacing:.3em;color:var(--muted)}
+@media(min-width:860px){.shead{grid-template-columns:1fr 1fr;align-items:end;gap:40px}}
+/* ============ SHOWCASE ============ */
+.showcase{background:var(--alabaster)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:30px;border-bottom:1px solid var(--line)}
+.filters button{background:transparent;border:1px solid var(--line);padding:9px 18px;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--muted);cursor:pointer;transition:.25s}
+.filters button:hover{border-color:var(--ink);color:var(--ink)}
+.filters button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:1fr;gap:clamp(30px,4vw,54px) clamp(18px,2.4vw,34px);padding-block:clamp(34px,5vw,60px) clamp(56px,8vw,104px)}
+@media(min-width:520px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}}
+.card{display:flex;flex-direction:column;gap:16px}
+.card.hide{display:none}
+.prev{position:relative;aspect-ratio:4/5;background:var(--paper);border:1px solid var(--line);overflow:hidden;transition:border-color .35s var(--ease)}
+.card:hover .prev{border-color:var(--ink)}
+.prev .scene{position:absolute;inset:0;transition:transform .7s var(--ease)}
+.card:hover .scene{transform:scale(1.025)}
+.prev .badge{position:absolute;top:12px;right:12px;z-index:7;display:inline-flex;align-items:center;gap:6px;font-size:.5rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--muted);background:rgba(255,255,255,.9);border:1px solid var(--line);padding:5px 9px}
+.prev .badge::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--emerald);animation:blip 1.8s ease-in-out infinite}
+@keyframes blip{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.8)}}
+/* ---- colourful preview labels ---- */
+.pill{position:absolute;z-index:7;display:inline-flex;align-items:center;gap:6px;font-family:var(--sans);font-size:.49rem;font-weight:800;letter-spacing:.17em;text-transform:uppercase;line-height:1;padding:6px 9px;white-space:nowrap;border:1px solid currentColor;box-shadow:0 10px 22px -18px rgba(20,18,16,.8)}
+.pill.terra{color:var(--accent);background:#FCF3EC;border-color:rgba(164,82,43,.32)}
+.pill.indigo{color:var(--indigo);background:var(--indigo-soft);border-color:rgba(43,76,126,.28)}
+.pill.emerald{color:var(--emerald);background:var(--emerald-soft);border-color:rgba(31,110,92,.28)}
+.pill.fill-terra{color:#fff;background:var(--accent);border-color:var(--accent)}
+.pill.fill-indigo{color:#fff;background:var(--indigo);border-color:var(--indigo)}
+.pill.fill-emerald{color:#fff;background:var(--emerald);border-color:var(--emerald)}
+.pill.live::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;animation:blip 1.4s ease-in-out infinite}
+.pill.arrow::after{content:"→";font-weight:700;letter-spacing:0}
+.mono{position:absolute;z-index:7;font-family:var(--mono);font-size:.5rem;letter-spacing:.02em;color:var(--indigo);background:rgba(255,255,255,.93);border:1px solid rgba(43,76,126,.16);padding:5px 8px;line-height:1.2;white-space:nowrap;box-shadow:0 10px 22px -18px rgba(20,18,16,.8)}
+.mono b{color:var(--accent);font-weight:700}
+.mono i{color:var(--emerald);font-style:normal}
+.typed{display:inline-block;overflow:hidden;white-space:nowrap;vertical-align:bottom;width:0;animation:type 6s steps(24,end) infinite}
+@keyframes type{0%{width:0}38%,88%{width:var(--ch)}100%{width:var(--ch)}}
+.ds-caret.mini{display:inline-block;width:5px;height:.75em;background:var(--emerald);vertical-align:-1px;margin-left:2px}
+.card-meta .tag{font-size:.56rem;letter-spacing:.26em;text-transform:uppercase;color:var(--accent);font-weight:600;display:block;margin-bottom:9px}
+.card-meta h3{font-family:var(--sans);font-size:.78rem;font-weight:600;letter-spacing:.17em;text-transform:uppercase;line-height:1.4}
+.card-meta .desc{font-size:.84rem;color:var(--muted);margin:8px 0 12px;line-height:1.55}
+.price{font-family:var(--serif);font-size:1.34rem;font-variant-numeric:tabular-lining-nums;display:flex;align-items:baseline;gap:9px}
+.price small{font-family:var(--sans);font-size:.54rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.card-meta a.more{margin-top:12px;display:inline-block;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:3px;transition:.25s}
+.card-meta a.more:hover{color:var(--ink);border-color:var(--ink)}
+/* ---- preview primitives ---- */
+.win{position:absolute;left:11%;right:11%;top:13%;bottom:13%;background:#fff;border:1px solid var(--line);box-shadow:0 26px 50px -34px rgba(20,18,16,.5);overflow:hidden}
+.win::before{content:"";position:absolute;inset:0 0 auto;height:14px;background:var(--alabaster);border-bottom:1px solid var(--line)}
+.win::after{content:"";position:absolute;left:7px;top:5.5px;width:4px;height:4px;border-radius:50%;background:#D8D2C8;box-shadow:7px 0 0 #D8D2C8,14px 0 0 #D8D2C8}
+.wbody{position:absolute;inset:14px 0 0;overflow:hidden}
+.bar{height:5px;background:#EBE7DF;border-radius:1px}
+.bar.d{background:#CFC8BC}
+.bar.ink{background:var(--ink)}
+.bar.acc{background:var(--accent)}
+.bar.ind{background:var(--indigo)}
+.bar.eme{background:var(--emerald)}
+.pad{padding:12px}
+.phone{position:absolute;left:50%;top:9%;bottom:9%;width:46%;transform:translateX(-50%);background:#fff;border:1px solid var(--ink);border-radius:16px;overflow:hidden;box-shadow:0 26px 50px -34px rgba(20,18,16,.55)}
+.phone::before{content:"";position:absolute;top:7px;left:50%;transform:translateX(-50%);width:28%;height:4px;border-radius:3px;background:var(--line)}
+.pbody{position:absolute;inset:18px 10px 10px;overflow:hidden}
+@media(prefers-reduced-motion:reduce){.scene *,.dev-scene *,.typed,.pill.live::before,.prev .badge::before{animation:none!important}.strip-track{animation:none}.typed{width:var(--ch)}}
+/* 1 Starter — lines drawing */
+.a1 .l{position:absolute;left:12px;height:6px;background:#EBE7DF;width:0;animation:draw 5s var(--ease) infinite}
+@keyframes draw{0%{width:0;opacity:.2}18%{opacity:1}30%,86%{width:var(--w)}100%{width:var(--w);opacity:.15}}
+.a1 .chip{position:absolute;left:12px;width:58px;height:17px;border:1px solid var(--accent);background:rgba(164,82,43,.08);opacity:0;animation:fadeUp 5s var(--ease) 2.2s infinite}
+@keyframes fadeUp{0%{opacity:0;transform:translateY(6px)}14%,80%{opacity:1;transform:none}100%{opacity:0}}
+/* 2 Business — page scroll */
+.a2 .reel{position:absolute;inset:0;animation:reel 9s var(--ease) infinite}
+@keyframes reel{0%,12%{transform:translateY(0)}33%,45%{transform:translateY(-33.33%)}66%,80%{transform:translateY(-66.66%)}100%{transform:translateY(0)}}
+.a2 .pg{height:33.33%;border-bottom:1px solid var(--line);padding:11px;display:flex;flex-direction:column;gap:7px}
+.a2 .hero-b{height:34%;background:var(--indigo-soft);border:1px solid rgba(43,76,126,.2)}
+.a2 .cols{display:flex;gap:6px;flex:1}
+.a2 .cols i{flex:1;background:#F2EFE9;border:1px solid var(--line)}
+/* 3 Premium — ken burns + sweep */
+.a3 .art{position:absolute;inset:0;background:linear-gradient(135deg,#EFE9E2,#DCD4C8 55%,#C9BFB0);animation:kb 11s ease-in-out infinite}
+@keyframes kb{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
+.a3 .glyph{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-size:3.4rem;color:rgba(24,22,21,.78);letter-spacing:-.02em}
+.a3 .sweep{position:absolute;top:0;bottom:0;width:30%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);animation:sweep 5s linear infinite}
+@keyframes sweep{0%{transform:translateX(-120%)}100%{transform:translateX(420%)}}
+.a3 .cap2{position:absolute;left:12px;bottom:12px;right:12px;display:flex;flex-direction:column;gap:5px}
+/* 4 E-commerce — tiles + cart count */
+.a4 .tiles{position:absolute;inset:10px 10px 30px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:7px}
+.a4 .tiles i{background:var(--alabaster);border:1px solid var(--line);animation:pop 6s var(--ease) infinite}
+@keyframes pop{0%,100%{transform:none;background:#F6F4EF}42%{transform:translateY(-4px);background:#EDE6DD}58%{transform:none}}
+.a4 .cart{position:absolute;right:10px;bottom:8px;width:22px;height:22px;border:1px solid var(--emerald);color:var(--emerald);display:grid;place-items:center}
+.a4 .cart b{position:absolute;font-size:.56rem;font-weight:700;opacity:0;animation:cyc 6s steps(1,end) infinite;font-family:var(--sans)}
+@keyframes cyc{0%,30%{opacity:1}33%,100%{opacity:0}}
+.a4 .pricetag{position:absolute;left:10px;bottom:8px;font-size:.58rem;letter-spacing:.16em;color:var(--emerald);font-weight:700}
+/* 5 Prototype — wireframe + cursor */
+.a5 .pbody i{display:block;border:1px dashed #C9C2B6;background:repeating-linear-gradient(45deg,#FAF8F4,#FAF8F4 5px,#F2EFE9 5px,#F2EFE9 10px);margin-bottom:7px}
+.a5 .cursor{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--accent);opacity:.9;animation:tap 7s var(--ease) infinite}
+@keyframes tap{0%{top:26%;left:30%}28%{top:26%;left:30%}33%{top:52%;left:60%}61%{top:52%;left:60%}66%{top:74%;left:36%}94%{top:74%;left:36%}100%{top:26%;left:30%}}
+.a5 .ring{position:absolute;width:12px;height:12px;border-radius:50%;border:1px solid var(--accent);animation:tap 7s var(--ease) infinite,ring 7s ease-out infinite}
+@keyframes ring{0%,28%{transform:scale(1);opacity:.6}36%{transform:scale(3);opacity:0}61%{transform:scale(1);opacity:.6}70%{transform:scale(3);opacity:0}94%{transform:scale(1);opacity:.6}100%{transform:scale(3);opacity:0}}
+/* 6 Standard app — tabs */
+.a6 .screens{position:absolute;inset:0 0 26px;overflow:hidden}
+.a6 .scr{position:absolute;inset:0;padding:4px;display:flex;flex-direction:column;gap:6px;opacity:0;animation:cross 9s var(--ease) infinite}
+@keyframes cross{0%,4%{opacity:0;transform:translateX(12px)}10%,30%{opacity:1;transform:none}36%,100%{opacity:0;transform:translateX(-12px)}}
+.a6 .tabs{position:absolute;left:0;right:0;bottom:0;height:24px;border-top:1px solid var(--line);display:flex}
+.a6 .tabs i{flex:1;display:grid;place-items:center}
+.a6 .tabs i::before{content:"";width:9px;height:9px;border:1px solid #CFC8BC}
+.a6 .ind{position:absolute;bottom:0;left:0;width:33.33%;height:2px;background:var(--indigo);animation:ind 9s steps(1,end) infinite}
+@keyframes ind{0%{transform:translateX(0)}33%{transform:translateX(100%)}66%{transform:translateX(200%)}100%{transform:translateX(0)}}
+/* 7 Advanced app — chart */
+.a7 .chart{position:absolute;left:8px;right:8px;bottom:26px;height:46%;display:flex;align-items:flex-end;gap:5px}
+.a7 .chart i{flex:1;background:var(--indigo);transform-origin:bottom;transform:scaleY(.1);animation:rise 4.4s var(--ease) infinite}
+.a7 .chart i:nth-child(odd){background:#CFC8BC}
+@keyframes rise{0%{transform:scaleY(.08)}45%,72%{transform:scaleY(var(--h))}100%{transform:scaleY(.08)}}
+.a7 .dot{position:absolute;right:10px;top:8px;width:7px;height:7px;border-radius:50%;background:var(--accent);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(164,82,43,.5)}70%{box-shadow:0 0 0 8px rgba(164,82,43,0)}}
+/* 8 2D arcade */
+.a8 .ground{position:absolute;left:0;right:0;bottom:30%;height:1px;background:var(--ink)}
+.a8 .obs{position:absolute;bottom:30%;display:flex;gap:52px;animation:run 2.6s linear infinite}
+.a8 .obs i{width:13px;height:18px;background:var(--emerald)}
+@keyframes run{0%{transform:translateX(0)}100%{transform:translateX(-65px)}}
+.a8 .player{position:absolute;left:24%;bottom:30%;width:15px;height:15px;background:var(--accent);animation:hop 1.3s cubic-bezier(.3,.8,.5,1) infinite}
+@keyframes hop{0%,55%,100%{transform:translateY(0)}25%{transform:translateY(-34px)}}
+.a8 .hud{position:absolute;top:10px;left:10px;font-family:var(--mono);font-size:.54rem;letter-spacing:.14em;color:var(--emerald);font-weight:700}
+/* 9 multi-level */
+.a9 .plat{position:absolute;height:5px;background:var(--ink);animation:run2 3.4s linear infinite}
+@keyframes run2{0%{transform:translateX(18%)}100%{transform:translateX(-120%)}}
+.a9 .coin{position:absolute;width:11px;height:11px;border:1.5px solid var(--accent);border-radius:50%;animation:flip 1.2s linear infinite}
+@keyframes flip{0%,100%{transform:rotateY(0)}50%{transform:rotateY(90deg)}}
+.a9 .lvl{position:absolute;top:10px;right:10px;font-family:var(--mono);font-size:.54rem;letter-spacing:.12em;font-weight:700;color:var(--indigo)}
+.a9 .lvl b{position:absolute;right:0;top:0;opacity:0;animation:cyc 6s steps(1,end) infinite;white-space:nowrap}
+/* 10 3D cube */
+.a10 .stagec{position:absolute;inset:0;display:grid;place-items:center;perspective:620px}
+.cube{position:relative;width:86px;height:86px;transform-style:preserve-3d;animation:spin 16s linear infinite}
+@keyframes spin{0%{transform:rotateX(-22deg) rotateY(0)}100%{transform:rotateX(-22deg) rotateY(360deg)}}
+.cube i{position:absolute;inset:0;border:1px solid rgba(24,22,21,.6);background:rgba(246,244,239,.42)}
+.cube i:nth-child(1){transform:translateZ(43px)}
+.cube i:nth-child(2){transform:rotateY(180deg) translateZ(43px)}
+.cube i:nth-child(3){transform:rotateY(90deg) translateZ(43px);border-color:var(--indigo)}
+.cube i:nth-child(4){transform:rotateY(-90deg) translateZ(43px)}
+.cube i:nth-child(5){transform:rotateX(90deg) translateZ(43px);border-color:var(--accent)}
+.cube i:nth-child(6){transform:rotateX(-90deg) translateZ(43px);border-color:var(--emerald)}
+.a10 .grid-f{position:absolute;inset:auto 0 16% 0;height:34%;background-image:linear-gradient(rgba(24,22,21,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(24,22,21,.14) 1px,transparent 1px);background-size:22px 14px;transform:perspective(220px) rotateX(62deg);opacity:.75}
+/* ============ EDITORIAL SPLIT ============ */
+.editorial{background:var(--paper);border-block:1px solid var(--line)}
+.split{display:grid;gap:clamp(28px,4vw,60px);padding-block:clamp(56px,8vw,104px)}
+@media(min-width:900px){.split{grid-template-columns:.9fr 1.1fr;align-items:start}}
+.figure{position:relative;border:1px solid var(--line);overflow:hidden;aspect-ratio:4/5}
+.figure img{width:100%;height:100%;object-fit:cover}
+.steps{display:grid;gap:0;border-top:1px solid var(--line)}
+.step{display:grid;grid-template-columns:48px 1fr;gap:16px;padding:22px 0;border-bottom:1px solid var(--line)}
+.step .n{font-family:var(--serif);font-size:1.1rem;color:var(--accent)}
+.step h4{font-family:var(--sans);font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;margin-bottom:6px}
+.step p{margin:0;color:var(--muted);font-size:.92rem}
+/* ============ PRICING ============ */
+.pricing{background:var(--alabaster)}
+.ptabs{display:flex;flex-wrap:wrap;gap:8px;border-bottom:1px solid var(--line);padding-bottom:24px}
+.ptabs button{background:transparent;border:1px solid var(--line);padding:11px 20px;font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--muted);cursor:pointer;transition:.25s}
+.ptabs button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.tiers{display:grid;gap:0;padding-bottom:clamp(50px,7vw,96px)}
+.tier{display:grid;gap:20px;padding:clamp(26px,4vw,44px) 0;border-bottom:1px solid var(--line)}
+@media(min-width:900px){.tier{grid-template-columns:.42fr .58fr;gap:50px}}
+.tier .head h3{font-size:var(--d3)}
+.tier .head .p{font-family:var(--serif);font-size:2.1rem;margin-top:12px;font-variant-numeric:tabular-lining-nums}
+.tier .head .p span{font-family:var(--sans);font-size:.56rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:4px;font-weight:600}
+.tier .head .who{color:var(--muted);font-size:.9rem;margin-top:12px;max-width:34ch}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.facts b{font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;border:1px solid var(--line);padding:6px 11px;color:var(--muted);background:var(--paper)}
+ul.inc{list-style:none;margin:0;padding:0;columns:1;font-size:.93rem}
+@media(min-width:620px){ul.inc{columns:2;column-gap:36px}}
+ul.inc li{break-inside:avoid;padding:7px 0 7px 20px;position:relative;color:#3A3733}
+ul.inc li::before{content:"";position:absolute;left:0;top:15px;width:8px;height:1px;background:var(--accent)}
+.note-strip{background:var(--paper);border:1px solid var(--line);padding:22px;font-size:.86rem;color:var(--muted);margin-bottom:clamp(40px,6vw,72px)}
+/* ============ ESTIMATOR ============ */
+.estimator{background:var(--dark);color:#fff}
+.est-grid{display:grid;gap:34px;padding-block:clamp(56px,8vw,104px)}
+@media(min-width:960px){.est-grid{grid-template-columns:1.25fr .75fr;gap:60px;align-items:start}}
+.est h2{color:#fff;font-size:var(--d2)}
+.est .lede{color:rgba(255,255,255,.6)}
+.fieldset{border:0;margin:0 0 26px;padding:0}
+.fieldset legend{font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:14px;font-weight:600}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;width:1px;height:1px}
+.opt span{display:block;border:1px solid rgba(255,255,255,.22);padding:13px 15px;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:.25s;color:rgba(255,255,255,.78)}
+.opt small{display:block;letter-spacing:.06em;text-transform:none;color:rgba(255,255,255,.42);font-size:.72rem;margin-top:4px}
+.opt input:checked+span{border-color:#fff;background:rgba(255,255,255,.07);color:#fff}
+.opt input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.qty{display:flex;align-items:center;gap:14px;border:1px solid rgba(255,255,255,.22);padding:10px 14px;max-width:260px}
+.qty label{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.7);flex:1}
+.qty button{width:30px;height:30px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;cursor:pointer;font-size:1rem;line-height:1}
+.qty button:hover{background:#fff;color:var(--dark)}
+.qty output{min-width:26px;text-align:center;font-variant-numeric:tabular-nums}
+.totalbox{border:1px solid rgba(255,255,255,.2);padding:clamp(22px,3vw,32px);position:sticky;top:96px;background:rgba(255,255,255,.03)}
+.totalbox .k{font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+.totalbox .v{font-family:var(--serif);font-size:clamp(2.4rem,5vw,3.3rem);margin:8px 0 2px;font-variant-numeric:tabular-lining-nums}
+.totalbox .vs{font-size:.76rem;color:rgba(255,255,255,.5);margin-bottom:20px}
+.breakdown{list-style:none;margin:0 0 22px;padding:18px 0 0;border-top:1px solid rgba(255,255,255,.14);font-size:.82rem;color:rgba(255,255,255,.72)}
+.breakdown li{display:flex;justify-content:space-between;gap:16px;padding:5px 0}
+.breakdown li b{font-weight:500;font-variant-numeric:tabular-nums}
+/* ============ CONTACT ============ */
+.contact{background:var(--paper)}
+.c-grid{display:grid;gap:40px;padding-block:clamp(56px,8vw,104px)}
+@media(min-width:960px){.c-grid{grid-template-columns:.85fr 1.15fr;gap:64px}}
+.flowlist{list-style:none;margin:26px 0 0;padding:0;counter-reset:f}
+.flowlist li{counter-increment:f;padding:16px 0 16px 42px;border-top:1px solid var(--line);position:relative;font-size:.92rem;color:var(--muted)}
+.flowlist li::before{content:counter(f,decimal-leading-zero);position:absolute;left:0;top:17px;font-family:var(--serif);color:var(--accent);font-size:.9rem}
+.flowlist li b{color:var(--ink);font-weight:600;display:block;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:4px}
+form .row{display:grid;gap:18px}
+@media(min-width:620px){form .row.two{grid-template-columns:1fr 1fr}}
+.field{display:flex;flex-direction:column;gap:7px;margin-bottom:18px}
+.field label{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--muted)}
+.field input,.field select,.field textarea{border:1px solid var(--line);background:var(--alabaster);padding:14px 15px;font-size:.95rem;transition:border-color .25s}
+.field textarea{min-height:140px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--ink);outline:none;background:#fff}
+.field .err{font-size:.74rem;color:#9B2C1F;display:none}
+.field.invalid input,.field.invalid select,.field.invalid textarea{border-color:#9B2C1F}
+.field.invalid .err{display:block}
+.check{display:flex;gap:11px;align-items:flex-start;font-size:.84rem;color:var(--muted);margin-bottom:22px}
+.check input{margin-top:3px;width:17px;height:17px;accent-color:var(--accent)}
+.formnote{font-size:.76rem;color:var(--muted);border-left:2px solid var(--accent);padding-left:14px;margin-top:20px}
+.success{display:none;border:1px solid var(--ink);padding:26px;background:var(--alabaster)}
+.success.show{display:block}
+.success h3{font-size:1.4rem;margin-bottom:10px}
+/* ============ FAQ ============ */
+.faq{background:var(--alabaster);border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:22px 44px 22px 0;position:relative;font-family:var(--serif);font-size:clamp(1.02rem,1.9vw,1.26rem)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:6px;top:50%;transform:translateY(-50%);font-family:var(--sans);font-size:1.2rem;color:var(--accent);transition:transform .3s}
+details[open] summary::after{content:"–"}
+details .ans{padding:0 0 22px;color:var(--muted);max-width:76ch;font-size:.94rem}
+/* ============ FOOTER ============ */
+footer{background:var(--dark);color:rgba(255,255,255,.66)}
+.f-top{display:grid;gap:36px;padding-block:clamp(50px,7vw,88px) 44px}
+@media(min-width:720px){.f-top{grid-template-columns:1fr 1fr}}
+@media(min-width:1040px){.f-top{grid-template-columns:1.5fr 1fr 1fr 1.3fr}}
+.f-brand b{font-family:var(--serif);color:#fff;font-size:1.5rem;font-weight:500;display:block;margin-bottom:12px}
+.f-brand p{font-size:.9rem;max-width:34ch}
+.socials{display:flex;gap:10px;margin-top:22px}
+.socials a{width:40px;height:40px;border:1px solid rgba(255,255,255,.22);display:grid;place-items:center;transition:.25s}
+.socials a:hover{background:#fff;border-color:#fff;color:var(--dark)}
+.socials svg{width:16px;height:16px;fill:currentColor}
+footer h5{font-size:.6rem;letter-spacing:.26em;text-transform:uppercase;color:#fff;margin:0 0 18px;font-weight:600;font-family:var(--sans)}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:11px;font-size:.88rem}
+footer ul a:hover{color:#fff}
+.f-contact a.big{color:#fff;font-size:1.05rem;display:block;margin-bottom:4px}
+.f-contact .sm{font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.42);margin-bottom:16px}
+.copybtn{background:transparent;border:1px solid rgba(255,255,255,.22);color:rgba(255,255,255,.8);padding:7px 13px;font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;margin-top:6px}
+.copybtn:hover{background:#fff;color:var(--dark)}
+.f-bot{border-top:1px solid rgba(255,255,255,.13);padding:22px 0 30px;display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;font-size:.68rem;letter-spacing:.1em;color:rgba(255,255,255,.45)}
+/* ============ AI WIDGET ============ */
+.ai-fab{position:fixed;right:18px;bottom:18px;z-index:120;width:58px;height:58px;border-radius:50%;background:var(--ink);color:#fff;border:1px solid var(--ink);cursor:pointer;display:grid;place-items:center;font-size:1.3rem;box-shadow:0 18px 34px -16px rgba(20,18,16,.6);transition:transform .3s var(--ease),background .3s}
+.ai-fab:hover{transform:scale(1.06);background:var(--accent);border-color:var(--accent)}
+.ai-fab .sp{animation:twinkle 3.6s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:1;transform:rotate(0)}50%{opacity:.6;transform:rotate(90deg)}}
+.ai-panel{position:fixed;right:12px;bottom:86px;z-index:121;width:min(392px,calc(100vw - 24px));max-height:min(640px,calc(100svh - 120px));background:var(--paper);border:1px solid var(--ink);display:none;flex-direction:column;box-shadow:0 34px 70px -30px rgba(20,18,16,.55)}
+.ai-panel.open{display:flex}
+.ai-head{background:var(--dark);color:#fff;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid rgba(255,255,255,.1)}
+.ai-head b{font-family:var(--serif);font-size:1.26rem;font-weight:500;display:block;line-height:1.15;letter-spacing:-.005em}
+.ai-head small{display:block;margin-top:6px;font-family:var(--sans);font-size:.54rem;letter-spacing:.3em;text-transform:uppercase;font-weight:600;color:rgba(255,255,255,.52)}
+.ai-head button{background:transparent;border:0;color:rgba(255,255,255,.75);font-size:1.45rem;cursor:pointer;line-height:1;transition:color .2s}
+.ai-head button:hover{color:#fff}
+.ai-log{flex:1;overflow-y:auto;padding:20px 18px;display:flex;flex-direction:column;gap:13px;background:var(--alabaster)}
+.msg{max-width:88%;padding:13px 16px;font-family:var(--sans);font-size:.93rem;font-weight:400;line-height:1.74;letter-spacing:.004em;white-space:pre-line}
+.msg.bot{background:var(--paper);border:1px solid var(--line);align-self:flex-start;color:#2A2724;box-shadow:0 14px 28px -26px rgba(20,18,16,.7)}
+.msg.me{background:var(--ink);color:#fff;align-self:flex-end;letter-spacing:.012em}
+.msg.typing span{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--muted);margin-right:3px;animation:bounce 1.2s infinite}
+.msg.typing span:nth-child(2){animation-delay:.15s}.msg.typing span:nth-child(3){animation-delay:.3s}
+@keyframes bounce{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-4px);opacity:1}}
+.chips-label{font-size:.5rem;letter-spacing:.3em;text-transform:uppercase;font-weight:700;color:var(--muted);padding:13px 16px 0;background:var(--paper)}
+.chips{display:flex;flex-wrap:wrap;gap:7px;padding:10px 16px 14px;background:var(--paper)}
+.chips button{border:1px solid var(--line);background:transparent;padding:8px 12px;font-family:var(--sans);font-size:.6rem;font-weight:600;letter-spacing:.13em;text-transform:uppercase;line-height:1;cursor:pointer;color:var(--muted);transition:background .22s var(--ease),color .22s var(--ease),border-color .22s var(--ease)}
+.chips button:hover{border-color:var(--ink);background:var(--ink);color:#fff}
+.ai-form{display:flex;border-top:1px solid var(--line);background:var(--paper)}
+.ai-form input{flex:1;border:0;padding:16px;font-family:var(--sans);font-size:.92rem;letter-spacing:.005em;background:transparent}
+.ai-form input::placeholder{color:#9A958D}
+.ai-form input:focus{outline:none}
+.ai-form button{border:0;background:var(--ink);color:#fff;padding:0 22px;font-size:.6rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;transition:background .22s}
+.ai-form button:hover{background:var(--accent)}
+.ai-disc{font-size:.62rem;line-height:1.6;letter-spacing:.01em;color:var(--muted);padding:10px 16px;background:var(--alabaster);border-top:1px solid var(--line)}
+/* ============ REVEAL ============ */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="announce">Remote studio · Serving the USA, UK, Canada, Australia &amp; beyond · All prices in USD</div>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top"><b>Webbvyn</b><span>Developer</span></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#showcase">Work &amp; Prices</a>
+      <a href="#studio">The Studio</a>
+      <a href="#pricing">Pricing &amp; Scope</a>
+      <a href="#estimator">Estimator</a>
+      <a href="#faq">FAQs</a>
+    </nav>
+    <a class="btn sm solid nav-cta" href="#contact">Start a Project</a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="drawer" aria-label="Open menu"><span></span></button>
+  </div>
+  <div class="drawer" id="drawer">
+    <a href="#showcase">Work &amp; Prices</a>
+    <a href="#studio">The Studio</a>
+    <a href="#pricing">Pricing &amp; Scope</a>
+    <a href="#estimator">Estimator</a>
+    <a href="#faq">FAQs</a>
+    <a href="#contact">Start a Project</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="top">
+  <div class="hero-grid">
+    <div class="hero-media">
+
+      <!-- Animated studio scene: plays instantly, no external media required -->
+      <svg class="dev-scene" viewBox="0 0 900 650" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a developer typing code on a laptop in a studio">
+        <defs>
+          <linearGradient id="bgG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#241D18"/><stop offset=".55" stop-color="#16120F"/><stop offset="1" stop-color="#0C0A09"/>
+          </linearGradient>
+          <radialGradient id="lampG" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="#D08A4E" stop-opacity=".5"/><stop offset="1" stop-color="#D08A4E" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="screenSpill" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="#9FD8E8" stop-opacity=".45"/><stop offset="1" stop-color="#9FD8E8" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="deskG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#2E2521"/><stop offset="1" stop-color="#171311"/>
+          </linearGradient>
+          <linearGradient id="scrG" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#101C24"/><stop offset="1" stop-color="#17232B"/>
+          </linearGradient>
+          <linearGradient id="rimG" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#A4522B" stop-opacity=".85"/><stop offset="1" stop-color="#A4522B" stop-opacity="0"/>
+          </linearGradient>
+          <clipPath id="scrClip"><polygon points="530,252 798,232 798,424 530,404"/></clipPath>
+        </defs>
+
+        <!-- room -->
+        <rect width="900" height="650" fill="url(#bgG)"/>
+        <ellipse class="ds-lamp" cx="175" cy="110" rx="300" ry="230" fill="url(#lampG)"/>
+        <g opacity=".16" stroke="#E9DCCB" stroke-width="1">
+          <line x1="80" y1="60" x2="80" y2="430"/><line x1="140" y1="60" x2="140" y2="430"/><line x1="200" y1="60" x2="200" y2="430"/>
+          <line x1="60" y1="150" x2="220" y2="150"/><line x1="60" y1="260" x2="220" y2="260"/>
+        </g>
+        <rect x="60" y="60" width="160" height="370" fill="#E9DCCB" opacity=".05"/>
+
+        <!-- desk -->
+        <rect x="0" y="452" width="900" height="20" fill="url(#deskG)"/>
+        <rect x="0" y="472" width="900" height="178" fill="#0B0908"/>
+        <rect x="0" y="452" width="900" height="2" fill="#4A3A30" opacity=".8"/>
+
+        <!-- chair -->
+        <rect x="150" y="300" width="62" height="200" rx="18" fill="#1B1613"/>
+
+        <!-- developer -->
+        <g>
+          <!-- torso -->
+          <path d="M268 470 C262 388 274 330 322 308 C362 290 408 300 420 334 L436 470 Z" fill="#2B2420"/>
+          <path d="M268 470 C262 388 274 330 322 308 L330 470 Z" fill="#221C19"/>
+          <!-- rim light on back -->
+          <path d="M266 470 C260 388 272 330 320 308 L328 316 C286 338 276 392 282 470 Z" fill="url(#rimG)" opacity=".75"/>
+          <!-- head group -->
+          <g class="ds-head">
+            <path d="M382 300 L398 300 L396 272 L380 272 Z" fill="#B07A54"/>
+            <ellipse cx="392" cy="248" rx="33" ry="36" fill="#C08A61"/>
+            <path d="M424 244 C428 246 429 254 424 258 L419 252 Z" fill="#C08A61"/>
+            <path d="M359 252 C354 214 380 206 399 208 C421 210 428 226 426 244 C416 230 396 224 378 231 C367 235 361 243 359 252 Z" fill="#191310"/>
+            <circle cx="366" cy="252" r="6" fill="#B07A54"/>
+            <path d="M406 244 h16" stroke="#F3E6D7" stroke-width="2" opacity=".55"/>
+            <circle cx="412" cy="250" r="7" fill="none" stroke="#F3E6D7" stroke-width="1.6" opacity=".5"/>
+            <!-- screen light on face -->
+            <ellipse cx="418" cy="256" rx="46" ry="40" fill="url(#screenSpill)"/>
+          </g>
+          <!-- upper arm -->
+          <path d="M414 330 L452 384" stroke="#2B2420" stroke-width="28" stroke-linecap="round" fill="none"/>
+          <!-- forearm + hand -->
+          <g class="ds-fore">
+            <path d="M452 384 L518 418" stroke="#2B2420" stroke-width="24" stroke-linecap="round" fill="none"/>
+            <rect class="ds-hand" x="508" y="408" width="34" height="19" rx="9" fill="#C08A61"/>
+          </g>
+        </g>
+
+        <!-- laptop -->
+        <polygon points="530,404 798,424 842,458 492,440" fill="#262019"/>
+        <polygon points="530,404 798,424 798,428 530,408" fill="#4A3C31"/>
+        <g opacity=".65">
+          <rect class="ds-key" x="560" y="424" width="180" height="4" rx="2" fill="#8FB8C8"/>
+          <rect class="ds-key" x="560" y="432" width="140" height="4" rx="2" fill="#8FB8C8" style="animation-delay:.6s"/>
+          <rect class="ds-key" x="620" y="440" width="120" height="4" rx="2" fill="#8FB8C8" style="animation-delay:1.1s"/>
+        </g>
+        <polygon points="524,248 802,228 802,428 524,408" fill="#0F0C0A"/>
+        <polygon points="530,252 798,232 798,424 530,404" fill="url(#scrG)"/>
+        <ellipse class="ds-screenglow" cx="664" cy="328" rx="250" ry="190" fill="url(#screenSpill)"/>
+
+        <!-- code on screen -->
+        <g clip-path="url(#scrClip)">
+          <g transform="rotate(-4 664 328)">
+            <rect x="548" y="262" width="26" height="7" rx="2" fill="#5D7F8E" opacity=".7"/>
+            <rect class="ds-line" x="582" y="262" width="118" height="7" rx="2" fill="#E7C9A0"/>
+            <rect class="ds-line" x="548" y="282" width="86" height="7" rx="2" fill="#D98B57" style="animation-delay:.25s"/>
+            <rect class="ds-line" x="644" y="282" width="62" height="7" rx="2" fill="#7FB5C9" style="animation-delay:.4s"/>
+            <rect class="ds-line" x="566" y="302" width="152" height="7" rx="2" fill="#8FC9AE" style="animation-delay:.6s"/>
+            <rect class="ds-line" x="566" y="322" width="96" height="7" rx="2" fill="#E8E2D6" opacity=".8" style="animation-delay:.8s"/>
+            <rect class="ds-line" x="672" y="322" width="48" height="7" rx="2" fill="#D98B57" style="animation-delay:.95s"/>
+            <rect class="ds-line" x="548" y="342" width="70" height="7" rx="2" fill="#7FB5C9" style="animation-delay:1.1s"/>
+            <rect class="ds-line" x="566" y="362" width="134" height="7" rx="2" fill="#8FC9AE" style="animation-delay:1.3s"/>
+            <rect class="ds-line" x="548" y="382" width="58" height="7" rx="2" fill="#E8E2D6" opacity=".7" style="animation-delay:1.5s"/>
+            <rect class="ds-caret" x="614" y="380" width="8" height="11" fill="#D98B57"/>
+            <rect class="ds-scan" x="524" y="240" width="290" height="36" fill="#9FD8E8" opacity=".07"/>
+          </g>
+        </g>
+        <polygon points="530,252 798,232 798,246 530,266" fill="#0B0F12" opacity=".75"/>
+        <circle cx="546" cy="259" r="3" fill="#D98B57"/><circle cx="558" cy="258" r="3" fill="#8FC9AE"/><circle cx="570" cy="257" r="3" fill="#7FB5C9"/>
+
+        <!-- notebook + cup -->
+        <rect x="200" y="438" width="96" height="14" rx="3" fill="#2A221D"/>
+        <rect x="200" y="434" width="96" height="6" rx="3" fill="#3C3027"/>
+        <path d="M332 410 h40 v42 h-40 z" fill="#241D19"/>
+        <path d="M372 418 c14 0 14 18 0 18" stroke="#241D19" stroke-width="5" fill="none"/>
+        <path d="M344 398 c4 -10 -6 -14 -2 -24" stroke="#C9A98A" stroke-width="2.5" fill="none" opacity=".4"/>
+
+        <!-- dust / bokeh -->
+        <g fill="#E7C9A0">
+          <circle class="ds-dust" cx="120" cy="380" r="2.5" opacity=".3"/>
+          <circle class="ds-dust" cx="262" cy="200" r="2" opacity=".25" style="animation-delay:-3s"/>
+          <circle class="ds-dust" cx="700" cy="150" r="2.8" opacity=".2" style="animation-delay:-6s"/>
+          <circle class="ds-dust" cx="840" cy="320" r="2.2" opacity=".25" style="animation-delay:-8s"/>
+          <circle class="ds-dust" cx="480" cy="120" r="1.8" opacity=".3" style="animation-delay:-4.5s"/>
+        </g>
+      </svg>
+
+      <!-- Optional: drop your own footage at media/webbvyn-hero.mp4 and it replaces the animation automatically -->
+      <video id="heroVid" autoplay muted loop playsinline preload="none">
+        <source src="media/webbvyn-hero.mp4" type="video/mp4">
+        <source src="media/webbvyn-hero.webm" type="video/webm">
+      </video>
+      <span class="cap">In studio — architecture, build, review</span>
+    </div>
+    <div class="hero-copy">
+      <p class="eyebrow on-dark">Webbvyn Developer — International Digital Studio</p>
+      <h1>Engineering Digital Experiences. <em>Building What's Next.</em></h1>
+      <p class="sub">Websites, e-commerce, mobile applications and games — designed with editorial restraint, engineered to production standards, delivered on a written scope.</p>
+      <div><a class="btn ghost-light" href="#showcase">Explore Services &amp; Pricing</a></div>
+      <div class="hero-proof">
+        <span>Fixed written scope</span>
+        <span>50% to start, 50% on handover</span>
+        <span>Full source code handed over</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="strip" aria-hidden="true">
+  <div class="strip-track">
+    <span>Website Development</span><span>E-Commerce</span><span>Mobile Applications</span><span>Game Development</span><span>UI / UX Direction</span><span>Performance Engineering</span>
+    <span>Website Development</span><span>E-Commerce</span><span>Mobile Applications</span><span>Game Development</span><span>UI / UX Direction</span><span>Performance Engineering</span>
+  </div>
+</div>
+
+<!-- ================= SHOWCASE GRID ================= -->
+<section class="showcase" id="showcase">
+  <div class="wrap">
+    <div class="shead rv">
+      <div>
+        <p class="num">01 — The Catalogue</p>
+        <h2>Ten ways to build it.<br>Each one costed.</h2>
+      </div>
+      <p class="lede">Every build we offer, shown as a live motion preview of what the finished product behaves like. Starting price sits under each piece. Full deliverables, timelines and revision rounds are in the Pricing &amp; Scope section below.</p>
+    </div>
+
+    <div class="filters" role="group" aria-label="Filter catalogue">
+      <button data-f="all" aria-pressed="true">All Work</button>
+      <button data-f="web" aria-pressed="false">Websites</button>
+      <button data-f="app" aria-pressed="false">Mobile Apps</button>
+      <button data-f="game" aria-pressed="false">Games</button>
+    </div>
+
+    <div class="grid" id="grid">
+
+      <!-- 1 Starter -->
+      <article class="card rv" data-cat="web">
+        <div class="prev"><span class="badge">Motion preview</span>
+          <span class="pill terra live" style="top:12px;left:12px" aria-hidden="true">Live Build</span>
+          <span class="pill indigo" style="bottom:12px;left:12px" aria-hidden="true">Custom Code</span>
+          <span class="mono" style="bottom:46px;left:12px" aria-hidden="true">&lt;<b>section</b>&gt;<span class="typed" style="--ch:9ch"> hero</span><span class="ds-caret mini"></span></span>
+          <div class="scene a1"><div class="win"><div class="wbody">
+            <div class="l" style="--w:62%;top:16px;animation-delay:0s"></div>
+            <div class="l" style="--w:84%;top:34px;animation-delay:.25s;height:5px"></div>
+            <div class="l" style="--w:72%;top:48px;animation-delay:.45s;height:5px"></div>
+            <div class="l" style="--w:88%;top:62px;animation-delay:.65s;height:5px"></div>
+            <div class="chip" style="top:84px"></div>
+          </div></div></div>
+        </div>
+        <div class="card-meta">
+          <span class="tag">Website Development</span>
+          <h3>Starter Site</h3>
+          <p class="desc">A sharp one-to-three page presence: message, proof, contact. Live in a week.</p>
+          <p class="price"><small>From</small>$149.00</p>
+          <a class="more" href="#pricing">View full scope</a>
+        </div>
+      </article>
+
+      <!-- 2 Business -->
+      <article class="card rv" data-cat="web">
+        <div class="prev"><span class="badge">Motion preview</span>
+          <span class="pill indigo live" style="top:12px;left:12px" aria-hidden="true">Responsive UI</span>
+          <span class="pill emerald" style="bottom:12px;left:12px" aria-hidden="true">CMS Ready</span>
+          <span class="mono" style="bottom:46px;left:12px" aria-hidden="true"><i>pages</i>:<span class="typed" style="--ch:8ch"> 07</span><span class="ds-caret mini"></span></span>
+          <div class="scene a2"><div class="win"><div class="wbody">
+            <div class="reel">
+              <div class="pg"><div class="hero-b"></div><div class="bar" style="width:70%"></div><div class="bar" style="width:45%"></div></div>
+              <div class="pg"><div class="bar d" style="width:40%"></div><div class="cols"><i></i><i></i><i></i></div></div>
+              <div class="pg"><div class="bar d" style="width:55%"></div><div class="bar" style="width:92%"></div><div class="bar" style="width:86%"></div><div class="bar ink" style="width:30%;height:14px"></div></div>
+            </div>
+          </div></div></div>
+        </div>
+        <div class="card-meta">
+          <span class="tag">Website Development</span>
+          <h3>Business Site</h3>
+          <p class="desc">Multi-page site with a blog, lead capture and a CMS your team can edit.</p>
+          <p class="price"><small>From</small>$299.00</p>
+          <a class="more" href="#pricing">View full scope</a>
+        </div>
+      </article>
+
+      <!-- 3 Premium -->
+      <article class="card rv" data-cat="web">
+        <div class="prev"><span class="badge">Motion preview</span>
+          <span class="pill fill-terra" style="top:12px;left:12px" aria-hidden="true">Art Directed</span>
+          <span class="pill emerald live" style="bottom:12px;left:12px" aria-hidden="true">Advanced Motion</span>
+          <span class="pill indigo arrow" style="bottom:46px;left:12px" aria-hidden="true">Custom Code</span>
+          <div class="scene a3">
+            <div class="art"></div><div class="glyph">Wv</div><div class="sweep"></div>
+            <div class="cap2"><div class="bar ink" style="width:46%"></div><div class="bar" style="width:66%"></div></div>
+          </div>
+        </div>
+        <div class="card-meta">
+          <span class="tag">Website Development</span>
+          <h3>Premium Site</h3>
+          <p class="desc">Art-directed, animated, performance-tuned. Built for brands that are looked at closely.</p>
+          <p class="price"><small>From</small>$599.00</p>
+          <a class="more" href="#pricing">View full scope</a>
+        </div>
+      </article>
+
+      <!-- 4 E-commerce -->
+      <article class="card rv" data-cat="web">
+        <div class="prev"><span class="badge">Motion preview</span>
+          <span class="pill emerald live" style="top:12px;left:12px" aria-hidden="true">Secure Checkout</span>
+          <span class="pill fill-indigo" style="bottom:12px;left:12px" aria-hidden="true">Payments</span>
+          <span class="mono" style="bottom:46px;left:12px" aria-hidden="true"><i>cart</i>.<b>add</b>(<span class="typed" style="--ch:7ch">item)</span><span class="ds-caret mini"></span></span>
+          <div class="scene a4"><div class="win"><div class="wbody" style="position:absolute;inset:14px 0 0">
+            <div class="tiles">
+              <i style="animation-delay:0s"></i><i style="animation-delay:.7s"></i><i style="animation-delay:1.4s"></i><i style="animation-delay:2.1s"></i>
+            </div>
+            <span class="pricetag">CHECKOUT</span>
+            <div class="cart"><b style="animation-delay:0s">1</b><b style="animation-delay:2s">2</b><b style="animation-delay:4s">3</b></div>
+          </div></div></div>
+        </div>
+        <div class="card-meta">
+          <span class="tag">Website Development</span>
+          <h3>E-Commerce Build</h3>
+          <p class="desc">Catalogue, cart, checkout, payments and an order dashboard that actually works.</p>
+          <p class="price"><small>From</small>$799.00</p>
+          <a class="more" href="#pricing">View full scope</a>
+        </div>
+      </article>
+
+      <!-- 5 Prototype -->
+      <article class="card rv" data-cat="app">
+        <div class="prev"><span class="badge">Motion preview</span>
+          <span class="pill indigo live" style="top:12px;left:12px" aria-hidden="true">Mobile Flow</span>
+          <span class="pill terra arrow" style="bottom:12px;left:12px" aria-hidden="true">Tap to Test</span>
+          <div class="scene a5"><div class="phone"><div class="pbody">
+            <i style="height:22%"></i><i style="height:16%"></i><i style="height:16%"></i><i style="height:26%"></i>
+          </div>
+          <div class="cursor"></div><div class="ring"></div>
+          </div></div>
+        </div>
+        <div class="card-meta">
+          <span class="tag">Mobile Application</span>
+          <h3>Basic Prototype</h3>
+          <p class="desc">A clickable, testable product you can put in front of users and investors.</p>
+          <p class="price"><small>From</small>$299.00</p>
+          <a class="more" href="#pricing">View full scope</a>
+        </div>
+      </article>
+
+      <!-- 6 Standard app -->
+      <article class="card rv" data-cat="app">
+        <div class="prev"><span class="badge">Motion preview</span>
+          <span class="pill emerald live" style="top:12px;left:12px" aria-hidden="true">iOS + Android</span>
+          <span class="pill fill-indigo" style="bottom:12px;left:12px" aria-hidden="true">Mobile Flow</span>
+          <div class="scene a6"><div class="phone"><div class="pbody" style="inset:18px 8px 0">
+            <div class="screens">
+              <div class="scr" style="animation-delay:0s"><div class="bar ink" style="width:50%;height:9px"></div><div class="bar ind" style="width:100%;height:36px;opacity:.85"></div><div class="bar" style="width:84%"></div><div class="bar" style="width:70%"></div></div>
+              <div class="scr" style="animation-delay:3s"><div class="bar ink" style="width:38%;height:9px"></div><div class="bar" style="width:100%;height:18px"></div><div class="bar eme" style="width:100%;height:18px;opacity:.8"></div><div class="bar" style="width:100%;height:18px"></div></div>
+              <div class="scr" style="animation-delay:6s"><div class="bar ink" style="width:44%;height:9px"></div><div class="bar acc" style="width:62%;height:26px"></div><div class="bar" style="width:90%"></div><div class="bar" style="width:52%"></div></div>
+            </div>
+            <div class="tabs"><i></i><i></i><i></i><div class="ind"></div></div>
+          </div></div></div>
+        </div>
+        <div class="card-meta">
+          <span class="tag">Mobile Application</span>
+          <h3>Standard App</h3>
+          <p class="desc">A real iOS and Android app: accounts, data, notifications, store submission.</p>
+          <p class="price"><small>From</small>$799.00</p>
+          <a class="more" href="#pricing">View full scope</a>
+        </div>
+      </article>
+
+      <!-- 7 Advanced app -->
+      <article class="card rv" data-cat="app">
+        <div class="prev"><span class="badge">Motion preview</span>
+          <span class="pill terra live" style="top:12px;left:12px" aria-hidden="true">Realtime Data</span>
+          <span class="pill fill-emerald" style="bottom:12px;left:12px" aria-hidden="true">Custom Backend</span>
+          <span class="mono" style="bottom:46px;left:12px" aria-hidden="true"><b>await</b> <span class="typed" style="--ch:9ch">api.sync()</span><span class="ds-caret mini"></span></span>
+          <div class="scene a7"><div class="phone"><div class="pbody" style="inset:18px 8px 8px">
+            <div class="bar ink" style="width:54%;height:9px"></div>
+            <div class="bar" style="width:76%;margin-top:7px"></div>
+            <div class="dot"></div>
+            <div class="chart">
+              <i style="--h:.5;animation-delay:0s"></i><i style="--h:.78;animation-delay:.12s"></i><i style="--h:.42;animation-delay:.24s"></i><i style="--h:.95;animation-delay:.36s"></i><i style="--h:.66;animation-delay:.48s"></i><i style="--h:.86;animation-delay:.6s"></i>
+            </div>
+          </div></div></div>
+        </div>
+        <div class="card-meta">
+          <span class="tag">Mobile Application</span>
+          <h3>Advanced App</h3>
+          <p class="desc">Backend, payments, realtime data and an admin dashboard behind the product.</p>
+          <p class="price"><small>From</small>$1,499.00</p>
+          <a class="more" href="#pricing">View full scope</a>
+        </div>
+      </article>
+
+      <!-- 8 2D arcade -->
+      <article class="card rv" data-cat="game">
+        <div class="prev"><span class="badge">Motion preview</span>
+          <span class="pill fill-emerald live" style="bottom:12px;left:12px" aria-hidden="true">60 FPS Engine</span>
+          <span class="pill terra" style="bottom:46px;left:12px" aria-hidden="true">Web Build</span>
+          <div class="scene a8">
+            <span class="hud">SCORE 00140</span>
+            <div class="ground"></div>
+            <div class="obs" style="left:60%"><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="player"></div>
+          </div>
+        </div>
+        <div class="card-meta">
+          <span class="tag">Game Development</span>
+          <h3>2D Arcade Game</h3>
+          <p class="desc">One tight mechanic, scoring and a web build you can share with a link.</p>
+          <p class="price"><small>From</small>$199.00</p>
+          <a class="more" href="#pricing">View full scope</a>
+        </div>
+      </article>
+
+      <!-- 9 Multi-level -->
+      <article class="card rv" data-cat="game">
+        <div class="prev"><span class="badge">Motion preview</span>
+          <span class="pill terra live" style="top:12px;left:12px" aria-hidden="true">Save System</span>
+          <span class="pill fill-indigo" style="bottom:12px;left:12px" aria-hidden="true">60 FPS Engine</span>
+          <div class="scene a9">
+            <span class="lvl" style="top:40px"><b style="animation-delay:0s">LEVEL 01</b><b style="animation-delay:2s">LEVEL 02</b><b style="animation-delay:4s">LEVEL 03</b></span>
+            <div class="plat" style="width:38%;bottom:26%;animation-delay:0s"></div>
+            <div class="plat" style="width:26%;bottom:44%;animation-delay:-1.1s"></div>
+            <div class="plat" style="width:32%;bottom:62%;animation-delay:-2.2s"></div>
+            <div class="coin" style="bottom:52%;left:46%"></div>
+            <div class="coin" style="bottom:70%;left:68%;animation-delay:.4s"></div>
+            <div class="player" style="position:absolute;left:22%;bottom:26%;width:14px;height:14px;background:var(--accent);animation:hop 1.5s cubic-bezier(.3,.8,.5,1) infinite"></div>
+          </div>
+        </div>
+        <div class="card-meta">
+          <span class="tag">Game Development</span>
+          <h3>Multi-Level Game</h3>
+          <p class="desc">Levels, menus, saves, sound design and builds for web and mobile.</p>
+          <p class="price"><small>From</small>$499.00</p>
+          <a class="more" href="#pricing">View full scope</a>
+        </div>
+      </article>
+
+      <!-- 10 3D -->
+      <article class="card rv" data-cat="game">
+        <div class="prev"><span class="badge">Motion preview</span>
+          <span class="pill fill-terra live" style="top:12px;left:12px" aria-hidden="true">3D Systems</span>
+          <span class="pill emerald" style="bottom:12px;left:12px" aria-hidden="true">60 FPS Engine</span>
+          <span class="pill indigo arrow" style="bottom:46px;left:12px" aria-hidden="true">Custom Code</span>
+          <div class="scene a10">
+            <div class="grid-f"></div>
+            <div class="stagec"><div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+          </div>
+        </div>
+        <div class="card-meta">
+          <span class="tag">Game Development</span>
+          <h3>3D / Systems Game</h3>
+          <p class="desc">Custom mechanics, 3D or simulation systems, progression and economy design.</p>
+          <p class="price"><small>From</small>$1,499.00</p>
+          <a class="more" href="#pricing">View full scope</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= STUDIO ================= -->
+<section class="editorial" id="studio">
+  <div class="wrap split">
+    <div class="figure rv">
+      <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=80" alt="Webbvyn Developer team reviewing a build on screen">
+    </div>
+    <div class="rv">
+      <p class="eyebrow">02 — The Studio</p>
+      <h2 style="font-size:var(--d2)">A small studio with an engineering spine.</h2>
+      <p class="lede" style="margin:20px 0 10px">Webbvyn Developer builds digital products for clients in the USA, UK, Canada, Australia and beyond. We work in one disciplined loop: understand the commercial goal, write the scope, design it with restraint, then engineer it properly in Next.js, TypeScript and Tailwind — or in the game engine the project actually needs.</p>
+      <p class="lede" style="margin-bottom:28px">No templates dressed up as custom work. No surprise invoices. You get the design files, the source code and a build that passes a technical review.</p>
+      <div class="steps">
+        <div class="step"><span class="n">01</span><div><h4>Brief &amp; Scope</h4><p>You send the brief. Within 24 business hours you receive a written scope: deliverables, timeline, revision rounds and the fixed USD price.</p></div></div>
+        <div class="step"><span class="n">02</span><div><h4>Design Direction</h4><p>Art direction and key screens first. You approve the direction before a line of production code is written.</p></div></div>
+        <div class="step"><span class="n">03</span><div><h4>Engineering</h4><p>Component-driven build, responsive from 360px, accessible, fast. You get a staging link and progress updates at every milestone.</p></div></div>
+        <div class="step"><span class="n">04</span><div><h4>Review &amp; Handover</h4><p>Your revision rounds are used here. Then full source, assets, documentation and a walkthrough recording are handed over.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRICING ================= -->
+<section class="pricing" id="pricing">
+  <div class="wrap">
+    <div class="shead rv">
+      <div>
+        <p class="num">03 — Pricing &amp; Scope</p>
+        <h2>Every tier,<br>explained in full.</h2>
+      </div>
+      <p class="lede">These are starting prices in USD. They hold for the scope described below; anything beyond it is quoted in writing before work begins, never added afterwards.</p>
+    </div>
+
+    <div class="ptabs" role="tablist" aria-label="Service categories">
+      <button role="tab" id="t-web" aria-controls="p-web" aria-selected="true">Website Development</button>
+      <button role="tab" id="t-app" aria-controls="p-app" aria-selected="false">Mobile Applications</button>
+      <button role="tab" id="t-game" aria-controls="p-game" aria-selected="false">Game Development</button>
+    </div>
+
+    <!-- WEB -->
+    <div class="tiers" id="p-web" role="tabpanel" aria-labelledby="t-web">
+      <article class="tier">
+        <div class="head">
+          <h3>Starter</h3>
+          <p class="p"><span>Starting at</span>$149.00</p>
+          <p class="who">For founders, freelancers and local businesses who need a credible presence fast.</p>
+          <div class="facts"><b>5–7 days</b><b>2 revision rounds</b><b>Up to 3 pages</b></div>
+        </div>
+        <ul class="inc">
+          <li>Up to 3 pages (home, about, contact or equivalent)</li>
+          <li>Custom layout from your brand, not a stock template</li>
+          <li>Fully responsive from 360px to desktop</li>
+          <li>Working contact form with validation</li>
+          <li>Basic on-page SEO: titles, meta, headings, sitemap</li>
+          <li>Google Analytics or Plausible installed</li>
+          <li>Speed pass: compressed images, lazy loading and a clean semantic codebase</li>
+          <li>Deployment guidance for your hosting account</li>
+          <li>Source code and project assets on final handover</li>
+        </ul>
+      </article>
+
+      <article class="tier">
+        <div class="head">
+          <h3>Business</h3>
+          <p class="p"><span>Starting at</span>$299.00</p>
+          <p class="who">For service businesses that need more pages, editable content and a stronger lead-generation journey.</p>
+          <div class="facts"><b>10–14 days</b><b>3 revision rounds</b><b>Up to 7 pages</b></div>
+        </div>
+        <ul class="inc">
+          <li>Up to 7 custom-designed pages</li>
+          <li>Content management for agreed editable sections</li>
+          <li>Blog or insights publishing structure</li>
+          <li>Lead forms with validation and email routing</li>
+          <li>Responsive navigation and reusable components</li>
+          <li>On-page SEO and social-sharing metadata</li>
+          <li>Analytics and conversion-event setup</li>
+          <li>Performance, accessibility and browser review</li>
+          <li>Deployment support and recorded handover</li>
+          <li>Source code and project assets on final handover</li>
+        </ul>
+      </article>
+
+      <article class="tier">
+        <div class="head">
+          <h3>Premium</h3>
+          <p class="p"><span>Starting at</span>$599.00</p>
+          <p class="who">For international brands that need art direction, richer interaction and a distinctive digital presence.</p>
+          <div class="facts"><b>3–5 weeks</b><b>4 revision rounds</b><b>Up to 12 pages</b></div>
+        </div>
+        <ul class="inc">
+          <li>Up to 12 art-directed pages or equivalent templates</li>
+          <li>Custom interface system and reusable design tokens</li>
+          <li>Advanced motion and editorial transitions</li>
+          <li>CMS for agreed pages and collections</li>
+          <li>Advanced forms and conversion journeys</li>
+          <li>Technical SEO, schema and sitemap configuration</li>
+          <li>Performance optimisation and accessibility review</li>
+          <li>Analytics and agreed conversion events</li>
+          <li>Cross-browser and responsive quality assurance</li>
+          <li>Deployment, documentation and recorded walkthrough</li>
+          <li>Source code and project assets on final handover</li>
+        </ul>
+      </article>
+
+      <article class="tier">
+        <div class="head">
+          <h3>E-Commerce</h3>
+          <p class="p"><span>Starting at</span>$799.00</p>
+          <p class="who">For brands selling online with a real catalogue, checkout, payment and order-management workflow.</p>
+          <div class="facts"><b>4–6 weeks</b><b>4 revision rounds</b><b>Up to 30 products</b></div>
+        </div>
+        <ul class="inc">
+          <li>Custom storefront and up to 30 initial products</li>
+          <li>Collections, search, filters and product variants</li>
+          <li>Cart, checkout and supported payment integration</li>
+          <li>Customer accounts and order history where supported</li>
+          <li>Order, inventory and discount configuration</li>
+          <li>Transactional email template configuration</li>
+          <li>Shippingand tax rules supplied by the client</li>
+          <li>Analytics and purchase-event tracking</li>
+          <li>Responsive, accessibility and performance review</li>
+          <li>Store administration walkthrough</li>
+          <li>Theme or custom source handed over on completion</li>
+          <li>Third-party subscriptions and transaction fees excluded</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- MOBILE APPS -->
+    <div class="tiers" id="p-app" role="tabpanel" aria-labelledby="t-app" hidden>
+      <article class="tier">
+        <div class="head">
+          <h3>Basic Prototype</h3>
+          <p class="p"><span>Starting at</span>$299.00</p>
+          <p class="who">For validating an app concept before committing to full production development.</p>
+          <div class="facts"><b>7–10 days</b><b>2 revision rounds</b><b>Up to 8 screens</b></div>
+        </div>
+        <ul class="inc">
+          <li>Up to 8 designed mobile screens</li>
+          <li>Clickable user journey for one primary use case</li>
+          <li>Reusable colour, typography and component styles</li>
+          <li>Basic loading, empty and error-state direction</li>
+          <li>Device-ready interactive prototype link</li>
+          <li>Developer-ready design export</li>
+          <li>One recorded prototype walkthrough</li>
+          <li>No live backend, payments or app-store submission</li>
+        </ul>
+      </article>
+
+      <article class="tier">
+        <div class="head">
+          <h3>Standard App</h3>
+          <p class="p"><span>Starting at</span>$799.00</p>
+          <p class="who">For a focused production app with user accounts, stored data and a defined core workflow.</p>
+          <div class="facts"><b>4–7 weeks</b><b>3 revision rounds</b><b>Up to 15 screens</b></div>
+        </div>
+        <ul class="inc">
+          <li>Cross-platform iOS and Android application</li>
+          <li>Up to 15 agreed screens</li>
+          <li>Account registration, sign-in and password recovery</li>
+          <li>Cloud database for the agreed data model</li>
+          <li>One defined core product workflow</li>
+          <li>Push-notification configuration where supported</li>
+          <li>Basic analytics and crash reporting</li>
+          <li>Responsive states for supported mobile sizes</li>
+          <li>Test build and app-store submission assistance</li>
+          <li>Source code and technical handover documentation</li>
+          <li>Store fees and paid third-party services excluded</li>
+        </ul>
+      </article>
+
+      <article class="tier">
+        <div class="head">
+          <h3>Advanced App</h3>
+          <p class="p"><span>Starting at</span>$1,499.00</p>
+          <p class="who">For products requiring a custom backend, payments, realtime behaviour or operational administration.</p>
+          <div class="facts"><b>8–12 weeks</b><b>4 revision rounds</b><b>Scope-defined screens</b></div>
+        </div>
+        <ul class="inc">
+          <li>Custom product design and cross-platform application</li>
+          <li>Secure account and role-based access system</li>
+          <li>Custom backend and structured database</li>
+          <li>Payment or subscription integration where required</li>
+          <li>Realtime data or messaging for one agreed workflow</li>
+          <li>Web-based administration dashboard</li>
+          <li>Push notifications, analytics and crash reporting</li>
+          <li>API integration for agreed external services</li>
+          <li>Security, performance and device-quality review</li>
+          <li>App-store submission assistance</li>
+          <li>Source code, environment guide and handover session</li>
+          <li>Infrastructure and third-party usage charges excluded</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- GAMES -->
+    <div class="tiers" id="p-game" role="tabpanel" aria-labelledby="t-game" hidden>
+      <article class="tier">
+        <div class="head">
+          <h3>Basic 2D</h3>
+          <p class="p"><span>Starting at</span>$199.00</p>
+          <p class="who">For a compact browser or mobile game built around one clear, replayable mechanic.</p>
+          <div class="facts"><b>7–12 days</b><b>2 revision rounds</b><b>1 core level</b></div>
+        </div>
+        <ul class="inc">
+          <li>One core 2D gameplay mechanic</li>
+          <li>One playable level or endless mode</li>
+          <li>Start, pause, game-over and restart states</li>
+          <li>Score and basic local high-score system</li>
+          <li>Keyboard, pointer or touch controls as agreed</li>
+          <li>Client-supplied assets or a simple custom visual set</li>
+          <li>Basic sound-effect implementation</li>
+          <li>Web build or one agreed target platform</li>
+          <li>Source project and build files on handover</li>
+        </ul>
+      </article>
+
+      <article class="tier">
+        <div class="head">
+          <h3>Standard</h3>
+          <p class="p"><span>Starting at</span>$499.00</p>
+          <p class="who">For a more complete 2D game with progression, multiple levels and saved player progress.</p>
+          <div class="facts"><b>3–5 weeks</b><b>3 revision rounds</b><b>Up to 5 levels</b></div>
+        </div>
+        <ul class="inc">
+          <li>Up to 5 designed levels</li>
+          <li>Player progression and local save system</li>
+          <li>Menus, settings, pause and results screens</li>
+          <li>Scoring, lives, checkpoints or inventory as scoped</li>
+          <li>Custom 2D interface and gameplay effects</li>
+          <li>Music and sound integration using supplied or licensed assets</li>
+          <li>Web and mobile-ready controls where appropriate</li>
+          <li>Performance and playability testing</li>
+          <li>One agreed platform build and deployment guidance</li>
+          <li>Source project and technical handover</li>
+        </ul>
+      </article>
+
+      <article class="tier">
+        <div class="head">
+          <h3>Advanced</h3>
+          <p class="p"><span>Starting at</span>$1,499.00</p>
+          <p class="who">For custom 3D, simulation or systems-led projects that need deeper engineering and technical design.</p>
+          <div class="facts"><b>8–14 weeks</b><b>4 revision rounds</b><b>Custom scope</b></div>
+        </div>
+        <ul class="inc">
+          <li>Custom 3D or advanced 2D gameplay systems</li>
+          <li>Core gameplay loop and progression architecture</li>
+          <li>Up to 3 representative environments or stages</li>
+          <li>Save data, settings and input management</li>
+          <li>Custom interface and gameplay feedback</li>
+          <li>Optimisation for one agreed target platform</li>
+          <li>Basic AI, inventory, economy or simulation system as scoped</li>
+          <li>Testing builds at agreed production milestones</li>
+          <li>Launch-build preparation and deployment guidance</li>
+          <li>Source project, build files and handover documentation</li>
+          <li>Multiplayer, custom 3D asset production and server costs quoted separately</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="note-strip">
+      <strong style="color:var(--ink)">Scope principle:</strong> a starting price is not a hidden fixed quote. It applies to the deliverables listed above. After reviewing your brief, Webbvyn Developer sends a written scope with the exact total, delivery milestones and included revision rounds before issuing an invoice.
+    </div>
+  </div>
+</section>
+
+<!-- ================= ESTIMATOR ================= -->
+<section class="estimator est" id="estimator">
+  <div class="wrap est-grid">
+    <div>
+      <p class="eyebrow on-dark">04 — Project Cost Estimator</p>
+      <h2>Build a working budget.</h2>
+      <p class="lede" style="margin:18px 0 34px">Choose a base package and optional additions. The total is an initial planning estimate in USD, not a final quotation. Your written scope confirms the exact price.</p>
+
+      <fieldset class="fieldset">
+        <legend>1. Select a base package</legend>
+        <div class="opts" id="baseOpts">
+          <label class="opt"><input type="radio" name="base" value="149" data-label="Starter Website" data-group="web" checked><span>Starter Website<small>$149</small></span></label>
+          <label class="opt"><input type="radio" name="base" value="299" data-label="Business Website" data-group="web"><span>Business Website<small>$299</small></span></label>
+          <label class="opt"><input type="radio" name="base" value="599" data-label="Premium Website" data-group="web"><span>Premium Website<small>$599</small></span></label>
+          <label class="opt"><input type="radio" name="base" value="799" data-label="E-Commerce Build" data-group="web"><span>E-Commerce<small>$799</small></span></label>
+          <label class="opt"><input type="radio" name="base" value="299" data-label="Basic App Prototype" data-group="app"><span>App Prototype<small>$299</small></span></label>
+          <label class="opt"><input type="radio" name="base" value="799" data-label="Standard App" data-group="app"><span>Standard App<small>$799</small></span></label>
+          <label class="opt"><input type="radio" name="base" value="1499" data-label="Advanced App" data-group="app"><span>Advanced App<small>$1,499</small></span></label>
+          <label class="opt"><input type="radio" name="base" value="199" data-label="Basic 2D Game" data-group="game"><span>Basic 2D Game<small>$199</small></span></label>
+          <label class="opt"><input type="radio" name="base" value="499" data-label="Standard Game" data-group="game"><span>Standard Game<small>$499</small></span></label>
+          <label class="opt"><input type="radio" name="base" value="1499" data-label="Advanced Game" data-group="game"><span>Advanced Game<small>$1,499</small></span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="fieldset">
+        <legend>2. Optional additions</legend>
+        <div class="opts">
+          <label class="opt"><input type="checkbox" class="addon" value="90" data-label="Additional design direction"><span>Design Direction<small>+$90</small></span></label>
+          <label class="opt"><input type="checkbox" class="addon" value="120" data-label="CMS or admin setup"><span>CMS / Admin<small>+$120</small></span></label>
+          <label class="opt"><input type="checkbox" class="addon" value="150" data-label="Payment integration"><span>Payments<small>+$150</small></span></label>
+          <label class="opt"><input type="checkbox" class="addon" value="120" data-label="Advanced motion"><span>Advanced Motion<small>+$120</small></span></label>
+          <label class="opt"><input type="checkbox" class="addon" value="100" data-label="Third-party API integration"><span>API Integration<small>+$100</small></span></label>
+          <label class="opt"><input type="checkbox" class="addon" value="80" data-label="Priority delivery review"><span>Priority Review<small>+$80</small></span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="fieldset">
+        <legend>3. Additional pages, screens or game levels</legend>
+        <div class="qty">
+          <label for="qtyOut">Extra units</label>
+          <button type="button" id="qtyMinus" aria-label="Decrease extra units">−</button>
+          <output id="qtyOut">0</output>
+          <button type="button" id="qtyPlus" aria-label="Increase extra units">+</button>
+        </div>
+        <p style="font-size:.75rem;color:rgba(255,255,255,.48);margin-top:10px">Estimated at $35 per extra page, screen or level. Complexity may change the final rate.</p>
+      </fieldset>
+    </div>
+
+    <aside class="totalbox" aria-live="polite">
+      <div class="k">Estimated project budget</div>
+      <div class="v" id="total">$149.00</div>
+      <div class="vs">USD starting estimate, excluding external service fees</div>
+      <ul class="breakdown" id="breakdown">
+        <li><span>Starter Website</span><b>$149.00</b></li>
+      </ul>
+      <a class="btn ghost-light" style="width:100%" href="#contact" id="useEstimate">Use This Estimate</a>
+      <p style="font-size:.7rem;color:rgba(255,255,255,.43);margin:14px 0 0">Your exact price is confirmed only after Webbvyn Developer reviews the full brief and sends a written scope.</p>
+    </aside>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="contact" id="contact">
+  <div class="wrap c-grid">
+    <div class="rv">
+      <p class="eyebrow">05 — Contact &amp; Order</p>
+      <h2 style="font-size:var(--d2)">Start with a clear brief.</h2>
+      <p class="lede" style="margin-top:18px">Tell us what you are building, who it is for and what must work. You will receive a written scope and official invoice by email before any payment is requested.</p>
+
+      <ol class="flowlist">
+        <li><b>Submit your brief</b>Include the service, required features, references and preferred delivery window.</li>
+        <li><b>Receive a written scope</b>Webbvyn Developer confirms deliverables, timeline, revision rounds and the exact USD total by email.</li>
+        <li><b>Approve and receive the invoice</b>An official invoice is sent to your email. A 50% deposit books the project and starts production.</li>
+        <li><b>Review and handover</b>The remaining 50% is due after final approval and before source files, production credentials and final assets are handed over.</li>
+      </ol>
+
+      <div style="margin-top:30px;padding-top:24px;border-top:1px solid var(--line)">
+        <p class="eyebrow" style="margin-bottom:10px">Direct contact</p>
+        <p style="margin:0"><a class="link-u" href="mailto:mitchelowen67@gmail.com">mitchelowen67@gmail.com</a></p>
+        <p style="margin:14px 0 0"><a class="link-u" href="https://wa.me/923056454366" target="_blank" rel="noopener">WhatsApp: +92 305 6454366</a></p>
+      </div>
+    </div>
+
+    <div class="rv">
+      <form id="briefForm" novalidate>
+        <div class="row two">
+          <div class="field">
+            <label for="name">Your name *</label>
+            <input id="name" name="name" autocomplete="name" required>
+            <span class="err">Enter your name.</span>
+          </div>
+          <div class="field">
+            <label for="email">Email address *</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+            <span class="err">Enter a valid email address.</span>
+          </div>
+        </div>
+
+        <div class="row two">
+          <div class="field">
+            <label for="company">Company or brand</label>
+            <input id="company" name="company" autocomplete="organization">
+            <span class="err">Check this field.</span>
+          </div>
+          <div class="field">
+            <label for="country">Country *</label>
+            <input id="country" name="country" autocomplete="country-name" required>
+            <span class="err">Enter your country.</span>
+          </div>
+        </div>
+
+        <div class="row two">
+          <div class="field">
+            <label for="service">Service *</label>
+            <select id="service" name="service" required>
+              <option value="">Choose a service</option>
+              <option>Starter Website — from $149</option>
+              <option>Business Website — from $299</option>
+              <option>Premium Website — from $599</option>
+              <option>E-Commerce Build — from $799</option>
+              <option>Basic App Prototype — from $299</option>
+              <option>Standard App — from $799</option>
+              <option>Advanced App — from $1,499</option>
+              <option>Basic 2D Game — from $199</option>
+              <option>Standard Game — from $499</option>
+              <option>Advanced Game — from $1,499</option>
+              <option>Not sure — advise me</option>
+            </select>
+            <span class="err">Choose a service.</span>
+          </div>
+          <div class="field">
+            <label for="budget">Working budget in USD *</label>
+            <select id="budget" name="budget" required>
+              <option value="">Choose a range</option>
+              <option>$149–$298</option>
+              <option>$299–$598</option>
+              <option>$599–$798</option>
+              <option>$799–$1,498</option>
+              <option>$1,499–$2,999</option>
+              <option>$3,000+</option>
+              <option>I need an estimate</option>
+            </select>
+            <span class="err">Choose a budget range.</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="timeline">Preferred delivery window</label>
+          <select id="timeline" name="timeline">
+            <option>Flexible</option>
+            <option>Within 2 weeks</option>
+            <option>Within 1 month</option>
+            <option>Within 2 months</option>
+            <option>Within 3 months</option>
+          </select>
+          <span class="err">Check this field.</span>
+        </div>
+
+        <div class="field">
+          <label for="brief">Project brief *</label>
+          <textarea id="brief" name="brief" minlength="30" required placeholder="What are you building? Who will use it? Which features must work? Include references or an existing website if relevant."></textarea>
+          <span class="err">Write at least 30 characters about the project.</span>
+        </div>
+
+        <div class="field">
+          <label for="estimateField">Estimator summary</label>
+          <textarea id="estimateField" name="estimate" readonly placeholder="Use the estimator above, then select “Use This Estimate”."></textarea>
+          <span class="err">Check this field.</span>
+        </div>
+
+        <label class="check">
+          <input type="checkbox" id="terms" required>
+          <span>I understand that displayed prices are starting prices, the submitted brief is not an order, and work begins only after I approve the written scope and pay the 50% deposit.</span>
+        </label>
+
+        <button class="btn solid" type="submit">Prepare Brief Email</button>
+        <p class="formnote">This standalone HTML version validates your brief and opens a pre-filled email addressed to <strong>mitchelowen67@gmail.com</strong>. To send silently from the website, connect the form to a real server-side email endpoint before launch. Do not place email credentials in browser JavaScript.</p>
+      </form>
+
+      <div class="success" id="formSuccess" role="status">
+        <h3>Your brief is prepared.</h3>
+        <p>Your email application should open with the project information addressed to <strong>mitchelowen67@gmail.com</strong>. Review the message, attach any reference files, then send it.</p>
+        <button class="btn sm" id="editBrief" type="button">Edit Brief</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="shead rv">
+      <div>
+        <p class="num">06 — Client Care</p>
+        <h2>Before you commission.</h2>
+      </div>
+      <p class="lede">Straight answers on pricing, invoicing, revisions, ownership, delivery and what happens after handover.</p>
+    </div>
+
+    <div style="padding-bottom:clamp(56px,8vw,104px)">
+      <details>
+        <summary>Are the displayed prices final?</summary>
+        <div class="ans">They are starting prices for the listed scope. Your requirements may increase or reduce the work involved. Webbvyn Developer reviews your brief and sends an exact written scope before issuing an invoice, so no additional work is charged without written approval.</div>
+      </details>
+      <details>
+        <summary>How does ordering and invoicing work?</summary>
+        <div class="ans">Submit the project brief or email it directly. You will receive a written scope containing deliverables, timeline, revision rounds and the exact USD price. Once approved, Webbvyn Developer sends an official invoice by email. A 50% deposit starts the project; the remaining 50% is due on final approval and before complete handover.</div>
+      </details>
+      <details>
+        <summary>Which payment methods are accepted?</summary>
+        <div class="ans">Available payment methods and transfer details are stated on the official invoice because availability can depend on the client's country. Never send payment to details received from an unverified address. Confirm any changed payment instructions through WhatsApp at +92 305 6454366.</div>
+      </details>
+      <details>
+        <summary>How many revisions are included?</summary>
+        <div class="ans">Starter and prototype packages include 2 rounds, Business and Standard packages include 3 rounds, and Premium, E-Commerce and Advanced packages include 4 rounds unless the written scope states otherwise. A revision round is one consolidated list of changes submitted at an agreed review milestone. New features or a changed project direction are quoted separately.</div>
+      </details>
+      <details>
+        <summary>Who owns the source code?</summary>
+        <div class="ans">After the final invoice is paid, the client receives the source code and agreed custom project assets created for the project. Third-party fonts, stock media, plugins, libraries and platform services remain subject to their own licences. Any reusable internal tools excluded from transfer will be identified in the written scope before work starts.</div>
+      </details>
+      <details>
+        <summary>What happens at delivery and handover?</summary>
+        <div class="ans">You receive the final production build, source files covered by the scope, agreed credentials or transfer instructions, setup documentation and a recorded walkthrough or live handover session. Deployment support is included to the extent stated in your package.</div>
+      </details>
+      <details>
+        <summary>Are hosting, domains and third-party fees included?</summary>
+        <div class="ans">No, unless the written scope explicitly says otherwise. Domain registration, hosting, app-store fees, payment processing, premium plugins, stock assets, cloud infrastructure and third-party subscriptions are normally paid directly by the client.</div>
+      </details>
+      <details>
+        <summary>Can you work with my existing website, app or game?</summary>
+        <div class="ans">Yes, after a technical review. Existing code can contain dependencies or structural issues that are impossible to price responsibly from a screenshot. Share repository access, a staging build or the relevant files, and Webbvyn Developer will confirm whether an improvement, partial rebuild or complete rebuild is the sensible route.</div>
+      </details>
+      <details>
+        <summary>Do you provide post-launch support?</summary>
+        <div class="ans">The handover includes correction of defects that do not match the approved scope during the support window stated in your written agreement. Ongoing content changes, new features, platform updates and maintenance can be arranged separately.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="f-top">
+      <div class="f-brand">
+        <b>Webbvyn Developer</b>
+        <p>Engineering digital experiences for international businesses, products and ambitious new ventures.</p>
+        <div class="socials" aria-label="Social links">
+          <a href="#" class="pending-social" data-network="Instagram" aria-label="Instagram profile">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.5-3.3a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Z"/></svg>
+          </a>
+          <a href="#" class="pending-social" data-network="Facebook" aria-label="Facebook profile">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8h2.8l.4-3h-3.2V9.1c0-.9.3-1.5 1.6-1.5h1.7V4.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.4V11H7.3v3h2.8v8h3.4Z"/></svg>
+          </a>
+          <a href="#" class="pending-social" data-network="TikTok" aria-label="TikTok profile">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.2 3c.3 2 1.5 3.3 3.8 3.5v3.1a8.2 8.2 0 0 1-3.8-1.1v6.2a6.3 6.3 0 1 1-5.4-6.2v3.2a3.2 3.2 0 1 0 2.2 3V3h3.2Z"/></svg>
+          </a>
+        </div>
+        <p style="font-size:.66rem;margin-top:12px;color:rgba(255,255,255,.38)">Official profile URLs must be connected before launch.</p>
+      </div>
+
+      <div>
+        <h5>Services</h5>
+        <ul>
+          <li><a href="#showcase">Website Development</a></li>
+          <li><a href="#showcase">E-Commerce Development</a></li>
+          <li><a href="#showcase">Mobile App Development</a></li>
+          <li><a href="#showcase">Game Development</a></li>
+          <li><a href="#estimator">Project Estimator</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h5>The Studio</h5>
+        <ul>
+          <li><a href="#studio">Company &amp; Process</a></li>
+          <li><a href="#pricing">Pricing &amp; Scope</a></li>
+          <li><a href="#contact">Submit a Brief</a></li>
+          <li><a href="#invoice-info">Ordering &amp; Invoicing</a></li>
+          <li><a href="#delivery-info">Delivery &amp; Handover</a></li>
+          <li><a href="#revision-info">Revisions Policy</a></li>
+          <li><a href="#faq">FAQs</a></li>
+        </ul>
+      </div>
+
+      <div class="f-contact">
+        <h5>Client Care / Direct Contact</h5>
+        <a class="big" href="https://wa.me/923056454366" target="_blank" rel="noopener">+92 305 6454366</a>
+        <div class="sm">Phone / WhatsApp</div>
+        <a class="big" href="mailto:mitchelowen67@gmail.com">mitchelowen67@gmail.com</a>
+        <div class="sm">Project briefs &amp; invoicing</div>
+        <button class="copybtn" type="button" data-copy="mitchelowen67@gmail.com">Copy Email</button>
+      </div>
+    </div>
+
+    <div style="display:grid;gap:26px;padding:32px 0;border-top:1px solid rgba(255,255,255,.13)">
+      <div id="invoice-info">
+        <h5>Ordering &amp; Invoicing</h5>
+        <p style="font-size:.82rem;max-width:90ch;margin:0">Submit a brief, approve the written scope, then receive the official invoice by email. The payment schedule is 50% to start and 50% after final approval, before source-code and production handover.</p>
+      </div>
+      <div id="delivery-info">
+        <h5>Delivery &amp; Handover</h5>
+        <p style="font-size:.82rem;max-width:90ch;margin:0">Final handover includes the agreed production files, source code, project assets, setup notes and transfer guidance after the remaining invoice balance is received.</p>
+      </div>
+      <div id="revision-info">
+        <h5>Revisions Policy</h5>
+        <p style="font-size:.82rem;max-width:90ch;margin:0">Each package includes a stated number of consolidated revision rounds. Corrections within the approved scope are included; new pages, systems, features or a changed direction require a written scope adjustment.</p>
+      </div>
+    </div>
+
+    <div class="f-bot">
+      <span>© <span id="year"></span> Webbvyn Developer. All rights reserved.</span>
+      <span>International projects · Prices shown in USD</span>
+      <span>Engineering Digital Experiences. Building What's Next.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= AI ASSISTANT ================= -->
+<button class="ai-fab" id="aiFab" aria-expanded="false" aria-controls="aiPanel" aria-label="Open Webbvyn Developer AI Model">
+  <span class="sp" aria-hidden="true">✦</span>
+</button>
+
+<section class="ai-panel" id="aiPanel" aria-label="Webbvyn Developer AI Model" aria-hidden="true">
+  <div class="ai-head">
+    <div><b>Webbvyn Developer AI Model</b><small>Instant project guidance</small></div>
+    <button id="aiClose" aria-label="Close assistant">×</button>
+  </div>
+
+  <div class="ai-log" id="aiLog" aria-live="polite">
+    <div class="msg bot">Welcome. I can explain Webbvyn Developer's starting prices, typical timelines, revisions, source-code ownership and invoice process. What would you like to know?</div>
+  </div>
+
+  <div class="chips-label" aria-hidden="true">Quick questions</div>
+  <div class="chips" id="chips">
+    <button data-q="How much does a website cost?">Website prices</button>
+    <button data-q="How much does an app cost?">App prices</button>
+    <button data-q="How much does a game cost?">Game prices</button>
+    <button data-q="How long does delivery take?">Timelines</button>
+    <button data-q="How do revisions work?">Revisions</button>
+    <button data-q="Do I own the source code?">Source code</button>
+    <button data-q="How do ordering and invoices work?">Ordering</button>
+  </div>
+
+  <form class="ai-form" id="aiForm">
+    <label class="sr" for="aiInput">Ask a question</label>
+    <input id="aiInput" autocomplete="off" placeholder="Ask about price, delivery or ownership…">
+    <button type="submit">Ask</button>
+  </form>
+  <div class="ai-disc">Instant answers cover common questions. Final scope, availability and price are confirmed by email.</div>
+</section>
+
+<script>
+(() => {
+  "use strict";
+
+  /* Navigation */
+  const nav = document.getElementById("nav");
+  const burger = document.getElementById("burger");
+  const drawer = document.getElementById("drawer");
+
+  const closeDrawer = () => {
+    drawer.classList.remove("open");
+    burger.setAttribute("aria-expanded", "false");
+  };
+
+  burger.addEventListener("click", () => {
+    const open = burger.getAttribute("aria-expanded") === "true";
+    burger.setAttribute("aria-expanded", String(!open));
+    drawer.classList.toggle("open", !open);
+  });
+
+  drawer.querySelectorAll("a").forEach(link => link.addEventListener("click", closeDrawer));
+  window.addEventListener("scroll", () => nav.classList.toggle("stuck", window.scrollY > 20), { passive:true });
+
+  /* Optional custom footage: if media/webbvyn-hero.mp4 exists it fades in over the animated scene; otherwise the scene stays */
+  const heroVid = document.getElementById("heroVid");
+  heroVid.addEventListener("canplay", () => heroVid.classList.add("live"));
+  heroVid.addEventListener("error", () => heroVid.classList.remove("live"), true);
+  try { heroVid.load(); } catch (e) {}
+
+  /* Reveal without hiding content when IntersectionObserver is unsupported */
+  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold:.08, rootMargin:"0px 0px -40px" });
+    document.querySelectorAll(".rv").forEach(el => observer.observe(el));
+  } else {
+    document.querySelectorAll(".rv").forEach(el => el.classList.add("in"));
+  }
+
+  /* Catalogue filters */
+  const filterButtons = [...document.querySelectorAll(".filters button")];
+  const cards = [...document.querySelectorAll(".card[data-cat]")];
+
+  filterButtons.forEach(button => {
+    button.addEventListener("click", () => {
+      filterButtons.forEach(item => item.setAttribute("aria-pressed", "false"));
+      button.setAttribute("aria-pressed", "true");
+      const category = button.dataset.f;
+      cards.forEach(card => card.classList.toggle("hide", category !== "all" && card.dataset.cat !== category));
+    });
+  });
+
+  /* Pricing tabs */
+  const tabButtons = [...document.querySelectorAll(".ptabs [role='tab']")];
+  const panels = [...document.querySelectorAll(".tiers[role='tabpanel']")];
+
+  tabButtons.forEach(tab => {
+    tab.addEventListener("click", () => {
+      tabButtons.forEach(item => {
+        item.setAttribute("aria-selected", String(item === tab));
+        item.tabIndex = item === tab ? 0 : -1;
+      });
+      panels.forEach(panel => panel.hidden = panel.id !== tab.getAttribute("aria-controls"));
+    });
+  });
+
+  /* Estimator */
+  const baseInputs = [...document.querySelectorAll("input[name='base']")];
+  const addons = [...document.querySelectorAll(".addon")];
+  const totalEl = document.getElementById("total");
+  const breakdownEl = document.getElementById("breakdown");
+  const qtyOut = document.getElementById("qtyOut");
+  const estimateField = document.getElementById("estimateField");
+  let extraQty = 0;
+  let currentEstimate = "";
+
+  const money = value => new Intl.NumberFormat("en-US", {
+    style:"currency",
+    currency:"USD",
+    minimumFractionDigits:2
+  }).format(value);
+
+  function calculateEstimate() {
+    const base = document.querySelector("input[name='base']:checked");
+    const selectedAddons = addons.filter(item => item.checked);
+    const basePrice = Number(base.value);
+    const extrasPrice = extraQty * 35;
+    const addonPrice = selectedAddons.reduce((sum, item) => sum + Number(item.value), 0);
+    const total = basePrice + addonPrice + extrasPrice;
+
+    const rows = [
+      `<li><span>${escapeHTML(base.dataset.label)}</span><b>${money(basePrice)}</b></li>`
+    ];
+
+    selectedAddons.forEach(item => {
+      rows.push(`<li><span>${escapeHTML(item.dataset.label)}</span><b>${money(Number(item.value))}</b></li>`);
+    });
+
+    if (extraQty > 0) {
+      rows.push(`<li><span>${extraQty} extra unit${extraQty === 1 ? "" : "s"}</span><b>${money(extrasPrice)}</b></li>`);
+    }
+
+    breakdownEl.innerHTML = rows.join("");
+    totalEl.textContent = money(total);
+    qtyOut.textContent = extraQty;
+
+    const addonSummary = selectedAddons.length
+      ? selectedAddons.map(item => `${item.dataset.label} (${money(Number(item.value))})`).join(", ")
+      : "None";
+
+    currentEstimate =
+      `Base package: ${base.dataset.label} — ${money(basePrice)}\n` +
+      `Optional additions: ${addonSummary}\n` +
+      `Additional units: ${extraQty} × $35.00\n` +
+      `Planning estimate: ${money(total)} USD\n` +
+      `Note: This is an initial estimate, not a final quotation.`;
+  }
+
+  baseInputs.forEach(input => input.addEventListener("change", calculateEstimate));
+  addons.forEach(input => input.addEventListener("change", calculateEstimate));
+
+  document.getElementById("qtyMinus").addEventListener("click", () => {
+    extraQty = Math.max(0, extraQty - 1);
+    calculateEstimate();
+  });
+
+  document.getElementById("qtyPlus").addEventListener("click", () => {
+    extraQty = Math.min(30, extraQty + 1);
+    calculateEstimate();
+  });
+
+  document.getElementById("useEstimate").addEventListener("click", () => {
+    estimateField.value = currentEstimate;
+    const base = document.querySelector("input[name='base']:checked");
+    const service = document.getElementById("service");
+    const matchingOption = [...service.options].find(option =>
+      option.textContent.toLowerCase().includes(base.dataset.label.toLowerCase().replace("basic ", ""))
+    );
+    if (matchingOption) service.value = matchingOption.value;
+  });
+
+  calculateEstimate();
+
+  /* Contact form validation and mailto handoff */
+  const briefForm = document.getElementById("briefForm");
+  const success = document.getElementById("formSuccess");
+
+  function validateField(field) {
+    const wrap = field.closest(".field");
+    if (!wrap) return field.checkValidity();
+    let valid = field.checkValidity();
+    if (field.id === "brief") valid = field.value.trim().length >= 30;
+    wrap.classList.toggle("invalid", !valid);
+    return valid;
+  }
+
+  [...briefForm.querySelectorAll("input[required],select[required],textarea[required]")].forEach(field => {
+    field.addEventListener("blur", () => validateField(field));
+    field.addEventListener("input", () => {
+      if (field.closest(".field")?.classList.contains("invalid")) validateField(field);
+    });
+  });
+
+  briefForm.addEventListener("submit", event => {
+    event.preventDefault();
+
+    const requiredFields = [...briefForm.querySelectorAll("input[required],select[required],textarea[required]")];
+    const fieldsValid = requiredFields.map(validateField).every(Boolean);
+    const terms = document.getElementById("terms");
+
+    if (!fieldsValid) {
+      const firstInvalid = briefForm.querySelector(".invalid input,.invalid select,.invalid textarea");
+      firstInvalid?.focus();
+      return;
+    }
+
+    if (!terms.checked) {
+      terms.focus();
+      return;
+    }
+
+    const data = new FormData(briefForm);
+    const name = String(data.get("name") || "").trim();
+    const email = String(data.get("email") || "").trim();
+    const company = String(data.get("company") || "").trim() || "Not provided";
+    const country = String(data.get("country") || "").trim();
+    const service = String(data.get("service") || "").trim();
+    const budget = String(data.get("budget") || "").trim();
+    const timeline = String(data.get("timeline") || "").trim();
+    const brief = String(data.get("brief") || "").trim();
+    const estimate = String(data.get("estimate") || "").trim() || "No estimator summary included.";
+
+    const subject = `Project Brief — ${service} — ${name}`;
+    const body =
+`WEBBVYN DEVELOPER PROJECT BRIEF
+
+CLIENT
+Name: ${name}
+Email: ${email}
+Company / Brand: ${company}
+Country: ${country}
+
+PROJECT
+Service: ${service}
+Working budget: ${budget}
+Preferred delivery window: ${timeline}
+
+BRIEF
+${brief}
+
+ESTIMATOR SUMMARY
+${estimate}
+
+ORDER ACKNOWLEDGEMENT
+I understand that displayed prices are starting prices. This brief is not an order. Work begins after I approve the written scope, receive the official invoice and pay the 50% deposit.`;
+
+    const mailto =
+      `mailto:mitchelowen67@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+    briefForm.style.display = "none";
+    success.classList.add("show");
+    window.location.href = mailto;
+  });
+
+  document.getElementById("editBrief").addEventListener("click", () => {
+    success.classList.remove("show");
+    briefForm.style.display = "";
+    briefForm.scrollIntoView({ behavior:"smooth", block:"start" });
+  });
+
+  /* Footer */
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  document.querySelectorAll("[data-copy]").forEach(button => {
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy);
+        const original = button.textContent;
+        button.textContent = "Copied";
+        setTimeout(() => button.textContent = original, 1600);
+      } catch {
+        window.location.href = `mailto:${button.dataset.copy}`;
+      }
+    });
+  });
+
+  document.querySelectorAll(".pending-social").forEach(link => {
+    link.addEventListener("click", event => {
+      event.preventDefault();
+      alert(`${link.dataset.network} profile URL has not been supplied yet. Add the official Webbvyn Developer profile URL before launch.`);
+    });
+  });
+
+  /* Local instant-answer assistant */
+  const aiFab = document.getElementById("aiFab");
+  const aiPanel = document.getElementById("aiPanel");
+  const aiClose = document.getElementById("aiClose");
+  const aiLog = document.getElementById("aiLog");
+  const aiForm = document.getElementById("aiForm");
+  const aiInput = document.getElementById("aiInput");
+
+  function setAssistant(open) {
+    aiPanel.classList.toggle("open", open);
+    aiPanel.setAttribute("aria-hidden", String(!open));
+    aiFab.setAttribute("aria-expanded", String(open));
+    if (open) setTimeout(() => aiInput.focus(), 80);
+  }
+
+  aiFab.addEventListener("click", () => setAssistant(!aiPanel.classList.contains("open")));
+  aiClose.addEventListener("click", () => setAssistant(false));
+
+  function addMessage(text, sender) {
+    const message = document.createElement("div");
+    message.className = `msg ${sender}`;
+    message.textContent = text;
+    aiLog.appendChild(message);
+    aiLog.scrollTop = aiLog.scrollHeight;
+    return message;
+  }
+
+  function answerQuestion(question) {
+    const q = question.toLowerCase();
+
+    if (/(website|web site|ecommerce|e-commerce|store)/.test(q) && /(price|cost|much|package|start)/.test(q)) {
+      return "Website starting prices are:\n\n• Starter — $149\n• Business — $299\n• Premium — $599\n• E-Commerce — $799\n\nThe exact total depends on pages, features, content systems and integrations. A written scope confirms the price before invoicing.";
+    }
+
+    if (/(app|mobile|ios|android)/.test(q) && /(price|cost|much|package|start)/.test(q)) {
+      return "Mobile app starting prices are:\n\n• Basic Prototype — $299\n• Standard App — $799\n• Advanced App — $1,499\n\nStore fees, infrastructure and paid external services are normally separate.";
+    }
+
+    if (/(game|2d|3d|arcade)/.test(q) && /(price|cost|much|package|start)/.test(q)) {
+      return "Game starting prices are:\n\n• Basic 2D — $199\n• Standard — $499\n• Advanced — $1,499\n\nCustom 3D assets, multiplayer servers and unusually complex systems are priced after technical review.";
+    }
+
+    if (/(timeline|time|long|delivery|deliver|weeks|days)/.test(q)) {
+      return "Typical delivery windows are:\n\n• Starter website: 5–7 days\n• Business website: 10–14 days\n• Premium website: 3–5 weeks\n• E-Commerce: 4–6 weeks\n• App prototype: 7–10 days\n• Standard app: 4–7 weeks\n• Advanced app: 8–12 weeks\n• Games: roughly 7 days to 14 weeks, depending on scope\n\nYour written scope confirms the actual schedule.";
+    }
+
+    if (/(revision|change|edit|feedback)/.test(q)) {
+      return "Starter, Basic 2D and Prototype packages include 2 revision rounds. Business and Standard packages include 3. Premium, E-Commerce and Advanced packages include 4.\n\nA round means one consolidated list of changes at an agreed milestone. New features or a changed direction require a scope adjustment.";
+    }
+
+    if (/(source|ownership|own|code|files|rights)/.test(q)) {
+      return "After the final invoice is paid, you receive the agreed source code and custom project assets. Third-party fonts, libraries, plugins and stock media remain subject to their own licences. Any exception is identified in writing before work begins.";
+    }
+
+    if (/(invoice|order|deposit|payment|pay|50%|fifty)/.test(q)) {
+      return "The order flow is:\n\n1. Submit your brief.\n2. Receive and approve the written scope.\n3. Receive the official invoice by email.\n4. Pay 50% to start production.\n5. Pay the remaining 50% after final approval and before complete handover.";
+    }
+
+    if (/(hosting|domain|server|subscription|third.party|fee)/.test(q)) {
+      return "Hosting, domains, app-store fees, cloud services, payment-processing fees, premium plugins and other third-party costs are normally not included. They are listed separately in the written scope when required.";
+    }
+
+    if (/(contact|email|whatsapp|phone|human|speak)/.test(q)) {
+      return "You can contact Webbvyn Developer at:\n\nEmail: mitchelowen67@gmail.com\nPhone / WhatsApp: +92 305 6454366\n\nFor an accurate quote, submit the project brief in the Contact & Order section.";
+    }
+
+    if (/^(hi|hello|hey|salam|assalam)/.test(q.trim())) {
+      return "Hello. Ask me about website, app or game prices, delivery timelines, revisions, source-code ownership or the invoice process.";
+    }
+
+    return "I can answer common questions about prices, timelines, revisions, ownership, handover and invoicing. For a feature-specific quote, use the project brief form or email mitchelowen67@gmail.com.";
+  }
+
+  function submitAI(question) {
+    const cleaned = question.trim();
+    if (!cleaned) return;
+
+    addMessage(cleaned, "me");
+    aiInput.value = "";
+
+    const typing = document.createElement("div");
+    typing.className = "msg bot typing";
+    typing.setAttribute("aria-label", "Preparing answer");
+    typing.innerHTML = "<span></span><span></span><span></span>";
+    aiLog.appendChild(typing);
+    aiLog.scrollTop = aiLog.scrollHeight;
+
+    setTimeout(() => {
+      typing.remove();
+      addMessage(answerQuestion(cleaned), "bot");
+    }, 420);
+  }
+
+  aiForm.addEventListener("submit", event => {
+    event.preventDefault();
+    submitAI(aiInput.value);
+  });
+
+  document.querySelectorAll("#chips button").forEach(button => {
+    button.addEventListener("click", () => submitAI(button.dataset.q));
+  });
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      closeDrawer();
+      setAssistant(false);
+    }
+  });
+
+  function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, character => ({
+      "&":"&amp;",
+      "<":"&lt;",
+      ">":"&gt;",
+      '"':"&quot;",
+      "'":"&#039;"
+    })[character]);
+  }
+})();
+</script>
+</body>
+</html>
